@@ -149,18 +149,15 @@ function playIntro() {
     },
     "hero"
   )
-    .to(".hero-eyebrow", { opacity: 1, y: 0, duration: 0.8 }, "hero+=0.45")
     .to(".hero-sub", { opacity: 1, duration: 0.9 }, "hero+=0.6")
     .to(".hero-foot", { opacity: 1, duration: 0.9 }, "hero+=0.75");
-
-  gsap.set(".hero-eyebrow", { y: 14 });
 }
 
 /* ---------- generic scroll reveals ---------- */
 
 function initReveals() {
   document
-    .querySelectorAll<HTMLElement>("[data-reveal]:not(.hero-eyebrow):not(.hero-sub):not(.hero-foot)")
+    .querySelectorAll<HTMLElement>("[data-reveal]:not(.hero-sub):not(.hero-foot)")
     .forEach((el) => {
       gsap.fromTo(
         el,
