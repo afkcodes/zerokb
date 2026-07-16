@@ -1,0 +1,411 @@
+---
+interface Feature {
+  title: string;
+  body: string;
+}
+
+interface Stat {
+  value: string;
+  label: string;
+}
+
+interface Link {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  index: string;
+  name: string;
+  tagline: string;
+  description: string;
+  screen: { img: string; alt: string };
+  /** CSS bezel thickness as a fraction of device width — thicker when the
+      screenshot carries no black margin of its own */
+  bezelScale?: number;
+  features: Feature[];
+  stats: Stat[];
+  links: Link[];
+  /* per-app palette */
+  bg: string;
+  ink: string;
+  inkDim: string;
+  accent: string;
+  line: string;
+}
+
+const {
+  index,
+  name,
+  tagline,
+  description,
+  screen,
+  bezelScale = 0.012,
+  features,
+  stats,
+  links,
+  bg,
+  ink,
+  inkDim,
+  accent,
+  line,
+} = Astro.props;
+const id = name.toLowerCase();
+---
+
+<section
+  class="showcase"
+  id={`work-${id}`}
+  data-showcase
+  style={`--app-bg:${bg}; --app-ink:${ink}; --app-ink-dim:${inkDim}; --app-accent:${accent}; --app-line:${line}; --bezel:${bezelScale};`}
+>
+  <!-- pinned stage: the device rises out of the fold and settles -->
+  <div class="stage-track" data-stage-track>
+    <div class="stage">
+      <div class="stage-head">
+        <p class="stage-index" data-reveal>{index}</p>
+        <h2 class="stage-name" data-reveal>{name}</h2>
+        <p class="stage-tagline serif-i" data-reveal>{tagline}</p>
+      </div>
+
+      <div class="stage-device">
+        <div class="device-glow" aria-hidden="true"></div>
+        <div class="device" data-device>
+          <div class="device-bezel">
+            <div class="device-screen">
+              <img
+                class="screen-shot"
+                src={screen.img}
+                alt={screen.alt}
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-features">
+        {
+          features.map((f) => (
+            <div class="feature" data-reveal>
+              <h3 class="feature-title">{f.title}</h3>
+              <p class="feature-body">{f.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- flowing content after the pin releases -->
+  <div class="showcase-after container">
+    <p class="showcase-desc" data-reveal>{description}</p>
+    <div class="showcase-meta">
+      <dl class="showcase-stats" data-reveal>
+        {
+          stats.map((s) => (
+            <div class="stat">
+              <dt>{s.label}</dt>
+              <dd>{s.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <div class="showcase-links" data-reveal>
+        {
+          links.map((l) => (
+            <a href={l.href} target="_blank" rel="noopener noreferrer">
+              {l.label}
+              <span aria-hidden="true">↗</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .showcase {
+    background: var(--app-bg);
+    color: var(--app-ink);
+  }
+
+  /* ---- pinned stage: tall track, sticky viewport ---- */
+
+  .stage-track {
+    height: 220vh;
+    position: relative;
+  }
+
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: clip;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    padding-inline: var(--gutter);
+  }
+
+  .stage-head {
+    position: relative;
+    z-index: 2; /* in front of the device — long names must never hide behind it */
+    align-self: center;
+    justify-self: end;
+    text-align: right;
+    max-width: 24rem;
+    min-width: 0;
+  }
+
+  .stage-index {
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--app-accent);
+    margin-bottom: 1.1rem;
+  }
+
+  .stage-name {
+    /* sized so even "Intermittent" stays inside its column */
+    font-size: clamp(2.1rem, 3.4vw, 4rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .stage-tagline {
+    margin-top: 0.9rem;
+    font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+    color: var(--app-accent);
+    line-height: 1.3;
+  }
+
+  /* ---- device ---- */
+
+  .stage-device {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .device-glow {
+    position: absolute;
+    width: min(34rem, 80vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--app-accent) 0%, transparent 65%);
+    opacity: 0.15;
+    filter: blur(48px);
+  }
+
+  .device {
+    /* frame height follows the screenshot's own aspect — nothing ever clips.
+       the svh term keeps the full phone inside short viewports. */
+    --dw: min(18rem, 62vw, 36svh);
+    position: relative;
+    width: var(--dw);
+    border-radius: calc(var(--dw) * 0.165);
+    padding: calc(var(--dw) * 0.012);
+    background: linear-gradient(160deg, #46464c, #1b1b1f 38%, #0d0d10 72%, #35353b);
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.65),
+      0 1px 0 rgba(255, 255, 255, 0.12) inset,
+      0 50px 100px -24px rgba(0, 0, 0, 0.75);
+    will-change: transform;
+    transform-origin: center center;
+  }
+
+  /* side hardware: volume rocker (left, doubled via shadow) + power (right) */
+  .device::before,
+  .device::after {
+    content: "";
+    position: absolute;
+    width: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #3c3c42, #1c1c20);
+  }
+
+  .device::before {
+    left: -2.5px;
+    top: 22%;
+    height: 7.5%;
+    box-shadow: 0 calc(var(--dw) * 0.2) 0 #26262b;
+  }
+
+  .device::after {
+    right: -2.5px;
+    top: 27%;
+    height: 12%;
+  }
+
+  .device-bezel {
+    background: #050506;
+    border-radius: calc(var(--dw) * 0.153);
+    padding: calc(var(--dw) * var(--bezel, 0.012));
+  }
+
+  .device-screen {
+    position: relative;
+    border-radius: calc(var(--dw) * 0.125);
+    overflow: clip;
+    background: var(--app-bg);
+  }
+
+  .screen-shot {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* ---- features ---- */
+
+  .stage-features {
+    position: relative;
+    z-index: 2;
+    align-self: center;
+    justify-self: start;
+    max-width: 20rem;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.5rem, 3.5vh, 2.5rem);
+  }
+
+  .feature-title {
+    font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  .feature-body {
+    margin-top: 0.5rem;
+    font-size: 0.92rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--app-ink-dim);
+  }
+
+  /* ---- after-pin flowing content ---- */
+
+  .showcase-after {
+    padding: clamp(3rem, 8vh, 5rem) var(--gutter) var(--section-pad);
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  .showcase-desc {
+    font-size: clamp(1.15rem, 1.9vw, 1.6rem);
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--app-ink-dim);
+    max-width: 36rem;
+  }
+
+  .showcase-stats {
+    display: flex;
+    gap: clamp(1.75rem, 4vw, 3.5rem);
+  }
+
+  .stat dt {
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--app-ink-dim);
+    order: 2;
+  }
+
+  .stat dd {
+    font-size: clamp(1.7rem, 2.8vw, 2.4rem);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.3rem;
+  }
+
+  .showcase-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 2rem;
+  }
+
+  .showcase-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 1.4rem;
+    border: 1px solid var(--app-line);
+    border-radius: 99px;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    transition:
+      background 0.35s var(--ease-out),
+      color 0.35s var(--ease-out),
+      border-color 0.35s var(--ease-out);
+  }
+
+  .showcase-links a:hover {
+    background: var(--app-accent);
+    border-color: var(--app-accent);
+    color: var(--app-bg);
+  }
+
+  /* ---- no JS / reduced motion: unpin and flow normally ---- */
+
+  :global(html:not(.has-js)) .stage-track,
+  :global(html.reduced-motion) .stage-track {
+    height: auto;
+  }
+
+  :global(html:not(.has-js)) .stage,
+  :global(html.reduced-motion) .stage {
+    position: relative;
+    height: auto;
+    padding-block: clamp(4rem, 10vh, 6rem) 2rem;
+  }
+
+  /* ---- narrow screens: no pin, simple flow ---- */
+
+  @media (max-width: 899px) {
+    .stage-track {
+      height: auto;
+    }
+
+    .stage {
+      position: relative;
+      height: auto;
+      grid-template-columns: 1fr;
+      padding-block: clamp(4rem, 10vh, 6rem) 2rem;
+      gap: 2.5rem;
+      overflow: visible;
+    }
+
+    .stage-head {
+      justify-self: start;
+      text-align: left;
+    }
+
+    .stage-name {
+      font-size: clamp(2.4rem, 9vw, 3.5rem);
+    }
+
+    .device {
+      --dw: min(18rem, 62vw);
+    }
+
+    .stage-features {
+      max-width: none;
+    }
+
+    .showcase-after {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers config — static-assets deploy of the built Astro site.
+  // Deploy with: npm run deploy  (first time: npx wrangler login)
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "zerokb",
+  "compatibility_date": "2026-07-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

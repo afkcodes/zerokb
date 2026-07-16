@@ -1,0 +1,109 @@
+<section class="hero" id="top">
+  <h1 class="hero-title" id="hero-title">
+    <span class="line">Products that</span>
+    <span class="line">humans <em class="serif-i">love.</em></span>
+  </h1>
+  <p class="hero-sub" data-reveal>
+    We build small, honest software that puts people first.<br />
+    No ads. No trackers. No dark patterns.
+  </p>
+  <div class="hero-foot" data-reveal>
+    <span class="hero-scroll" aria-hidden="true">
+      <span class="hero-scroll-line"></span>
+      scroll
+    </span>
+  </div>
+</section>
+
+<style>
+  .hero {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 var(--gutter);
+    position: relative;
+  }
+
+  .hero-title {
+    font-size: clamp(3rem, 11.5vw, 11rem);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  .hero-title .line {
+    display: block;
+  }
+
+  .hero-title em {
+    font-size: 1.04em;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-sub {
+    margin-top: clamp(1.75rem, 4vh, 3rem);
+    max-width: 34rem;
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
+    font-weight: 300;
+    color: var(--ink-dim);
+    line-height: 1.65;
+  }
+
+  .hero-foot {
+    position: absolute;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: clamp(1.5rem, 4vh, 3rem);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .hero-scroll {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .hero-scroll-line {
+    display: block;
+    width: 3rem;
+    height: 1px;
+    background: var(--ink-faint);
+    transform-origin: left;
+    animation: scroll-pulse 2.2s var(--ease-expo) infinite;
+  }
+
+  @keyframes scroll-pulse {
+    0% { transform: scaleX(0); }
+    50% { transform: scaleX(1); }
+    100% { transform: scaleX(0); transform-origin: right; }
+  }
+
+  .hero-meta {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    text-align: right;
+  }
+
+  @media (max-width: 640px) {
+    .hero-meta {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-scroll-line {
+      animation: none;
+    }
+  }
+</style>

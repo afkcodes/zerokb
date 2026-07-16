@@ -1,0 +1,92 @@
+<footer class="footer" id="contact">
+  <div class="container footer-cta">
+    <p class="eyebrow" data-reveal>Say hello</p>
+    <h2 class="footer-title" data-reveal>
+      Have an idea humans<br />would <em class="serif-i">love?</em>
+    </h2>
+    <a class="footer-mail" href="mailto:hello@zerokb.co" data-reveal>
+      hello@zerokb.co <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+
+  <div class="footer-bottom container">
+    <span>© 2026 zerokb. All rights reserved.</span>
+    <span>Made with care in Bengaluru.</span>
+  </div>
+
+  <div class="footer-watermark" aria-hidden="true" data-watermark>zerokb</div>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    padding-top: var(--section-pad);
+    border-top: 1px solid var(--line);
+    overflow: clip;
+  }
+
+  .footer-cta {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .footer-title {
+    margin-top: 1.5rem;
+    font-size: clamp(2.8rem, 7vw, 6.5rem);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+
+  .footer-mail {
+    margin-top: clamp(2rem, 5vh, 3.5rem);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.1rem 2.2rem;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    transition:
+      background 0.35s var(--ease-out),
+      color 0.35s var(--ease-out);
+  }
+
+  .footer-mail:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-block: clamp(6rem, 14vh, 10rem) 1.5rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-watermark {
+    position: absolute;
+    bottom: -0.24em;
+    left: 50%;
+    translate: -50% 0;
+    font-family: var(--font-logo);
+    font-size: clamp(7rem, 21vw, 21rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(236, 231, 219, 0.1);
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+  }
+</style>

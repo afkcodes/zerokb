@@ -1,0 +1,91 @@
+---
+const principles = [
+  {
+    num: "01",
+    title: "Humans first",
+    body: "Every feature has to serve the person holding the phone — not a growth metric, not an investor deck. If it doesn't, it doesn't ship.",
+  },
+  {
+    num: "02",
+    title: "Respect by default",
+    body: "No ads, no trackers, no accounts you didn't ask for. Your data lives on your device, and we architecturally cannot see it.",
+  },
+  {
+    num: "03",
+    title: "Small is a feature",
+    body: "We're called zerokb for a reason. Fast, quiet, offline-capable software with nothing you don't need — bloat is a broken promise.",
+  },
+  {
+    num: "04",
+    title: "Care in the details",
+    body: "The empty states, the edge cases, the reply to every single review. Craft is what love looks like at 60fps.",
+  },
+];
+---
+
+<section class="principles" id="ethos">
+  <div class="container">
+    <p class="eyebrow" data-reveal>How we build</p>
+    <ol class="principles-list">
+      {
+        principles.map((p) => (
+          <li class="principle" data-reveal>
+            <span class="principle-num">{p.num}</span>
+            <h3 class="principle-title">{p.title}</h3>
+            <p class="principle-body">{p.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .principles {
+    padding: var(--section-pad) 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .principles .eyebrow {
+    margin-bottom: clamp(2.5rem, 6vh, 4rem);
+  }
+
+  .principles-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2.5rem, 5vw, 5rem) clamp(2rem, 5vw, 6rem);
+  }
+
+  .principle {
+    border-top: 1px solid var(--line);
+    padding-top: 1.5rem;
+  }
+
+  .principle-num {
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    color: var(--ink-faint);
+  }
+
+  .principle-title {
+    margin-top: 1rem;
+    font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  .principle-body {
+    margin-top: 0.9rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--ink-dim);
+    max-width: 30rem;
+  }
+
+  @media (max-width: 760px) {
+    .principles-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

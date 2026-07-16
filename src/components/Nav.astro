@@ -1,0 +1,54 @@
+<header class="nav" id="site-nav">
+  <a class="nav-brand" href="#top" aria-label="zerokb home">zero<b>kb</b></a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#work">Work</a>
+    <a href="#ethos">Ethos</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: clamp(1rem, 2.5vw, 1.75rem) var(--gutter);
+    mix-blend-mode: difference;
+    color: #ece7db;
+  }
+
+  .nav-brand {
+    font-family: var(--font-logo);
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .nav-brand b {
+    font-weight: 600;
+    opacity: 0.55;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+  }
+
+  .nav-links a {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    transition: opacity 0.3s var(--ease-out);
+  }
+
+  .nav-links a:hover {
+    opacity: 1;
+  }
+</style>

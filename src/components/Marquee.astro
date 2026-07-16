@@ -1,0 +1,80 @@
+---
+const items = [
+  "user-first",
+  "no ads",
+  "no trackers",
+  "no dark patterns",
+  "zero bloat",
+  "local-first",
+  "crafted with care",
+  "5.0 ★ rated",
+];
+---
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" data-marquee>
+    {
+      [0, 1].map(() => (
+        <span class="marquee-group">
+          {items.map((item) => (
+            <span class="marquee-item">
+              {item}
+              <span class="marquee-dot" />
+            </span>
+          ))}
+        </span>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .marquee {
+    border-block: 1px solid var(--line);
+    padding: clamp(1rem, 2.2vw, 1.6rem) 0;
+    overflow: clip;
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 28s linear infinite;
+  }
+
+  .marquee-group {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(1.5rem, 3vw, 2.75rem);
+    padding-right: clamp(1.5rem, 3vw, 2.75rem);
+    font-size: clamp(0.95rem, 1.6vw, 1.35rem);
+    font-weight: 300;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    white-space: nowrap;
+  }
+
+  .marquee-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--ink-faint);
+  }
+
+  @keyframes marquee-scroll {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+    }
+  }
+</style>

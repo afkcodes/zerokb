@@ -1,0 +1,126 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Preloader from "../components/Preloader.astro";
+import Nav from "../components/Nav.astro";
+import Hero from "../components/Hero.astro";
+import Marquee from "../components/Marquee.astro";
+import Manifesto from "../components/Manifesto.astro";
+import AppShowcase from "../components/AppShowcase.astro";
+import Reviews from "../components/Reviews.astro";
+import Principles from "../components/Principles.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout>
+  <Preloader />
+  <Nav />
+  <main>
+    <Hero />
+    <Marquee />
+    <Manifesto />
+
+    <div class="work-intro container" id="work">
+      <p class="eyebrow" data-reveal>Selected work</p>
+      <h2 data-reveal>Two apps. Zero compromises.</h2>
+    </div>
+
+    <AppShowcase
+      index="01 — Personal finance"
+      name="Vento"
+      tagline="Your money. Your device. Your rules."
+      description="A privacy-first expense tracker that keeps your finances on your phone — not someone else's server. Envelope budgets, spending heatmaps, savings goals and subscription tracking, all local-first with optional AES-256 encrypted sync. We architecturally cannot see your data. Ever."
+      screen={{
+        img: "/screens/vento-1.webp",
+        alt: "Vento dashboard with balance and spending overview",
+      }}
+      features={[
+        {
+          title: "Everything at a glance",
+          body: "Balance, budgets and trends the moment you open the app — no login wall in the way.",
+        },
+        {
+          title: "Budgets that push back",
+          body: "Envelope limits track in real time and nudge you before you overshoot — not after.",
+        },
+        {
+          title: "Insights, not surveillance",
+          body: "Trends, streaks and habits — computed on your phone, invisible to everyone else.",
+        },
+      ]}
+      stats={[
+        { value: "5.0 ★", label: "Google Play" },
+        { value: "0", label: "Ads & trackers" },
+        { value: "100%", label: "Local-first" },
+      ]}
+      links={[
+        { label: "Google Play", href: "https://play.google.com/store/apps/details?id=money.vento.expense.tracker" },
+        { label: "App Store", href: "https://apps.apple.com/us/app/vento-expense-budget-tracker/id6768727966" },
+        { label: "vento.money", href: "https://vento.money" },
+      ]}
+      bg="#121216"
+      ink="#e9e9ef"
+      inkDim="rgba(233, 233, 239, 0.58)"
+      accent="#6d7ef6"
+      line="rgba(233, 233, 239, 0.12)"
+    />
+
+    <AppShowcase
+      index="02 — Health"
+      name="Intermittent"
+      tagline="A fasting tracker that reads like a science journal."
+      description="Not another countdown timer. Intermittent tells you which of six biological phases your body is in — from Fed to Deep Fast — and backs every claim with a cited, long-form science library. Free, local-first, no account, no ads. Education over gamification."
+      screen={{
+        img: "/screens/intermittent-1.webp",
+        alt: "Intermittent fasting timer showing the current biological phase",
+      }}
+      bezelScale={0.026}
+      features={[
+        {
+          title: "Know your phase, any hour",
+          body: "Six biological phases across the full 72-hour arc — see exactly what your body is doing right now.",
+        },
+        {
+          title: "Reads like a science journal",
+          body: "Long-form articles with primary sources cited inline. Education over gamification, free forever.",
+        },
+        {
+          title: "Friends, not a feed",
+          body: "A private, applause-only circle for encouragement — without the doomscroll.",
+        },
+      ]}
+      stats={[
+        { value: "5.0 ★", label: "App Store" },
+        { value: "5.0 ★", label: "Google Play" },
+        { value: "Free", label: "No paywalls" },
+      ]}
+      links={[
+        { label: "App Store", href: "https://apps.apple.com/us/app/intermittent-fasting-tracker/id6767781311" },
+        { label: "Google Play", href: "https://play.google.com/store/apps/details?id=co.zerokb.intermittentfasting.app" },
+        { label: "intermittentfast.ing", href: "https://intermittentfast.ing" },
+      ]}
+      bg="#1a1512"
+      ink="#e8e3d8"
+      inkDim="rgba(232, 227, 216, 0.6)"
+      accent="#c96a5d"
+      line="rgba(232, 227, 216, 0.12)"
+    />
+
+    <Reviews />
+    <Principles />
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .work-intro {
+    padding: var(--section-pad) var(--gutter) clamp(3rem, 8vh, 5rem);
+  }
+
+  .work-intro h2 {
+    margin-top: 1.25rem;
+    font-size: clamp(2.6rem, 6vw, 5.5rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+</style>

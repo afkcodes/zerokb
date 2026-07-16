@@ -1,0 +1,213 @@
+---
+interface Review {
+  quote: string;
+  author: string;
+  app: string;
+  source: string;
+}
+
+const rowA: Review[] = [
+  {
+    quote:
+      "Hands down the best UI and feature set for expense tracking on the market. It's so fluid and easy to use… already an absolute masterpiece at its early stage.",
+    author: "Thisev J.",
+    app: "Vento",
+    source: "Google Play",
+  },
+  {
+    quote:
+      "Finally, a fasting app that explains what's actually happening in your body instead of just showing a countdown timer.",
+    author: "Vishal B.",
+    app: "Intermittent",
+    source: "Google Play",
+  },
+  {
+    quote: "The app does what it says, and says what it does. Exactly what I needed.",
+    author: "Breetel03",
+    app: "Intermittent",
+    source: "App Store",
+  },
+  {
+    quote:
+      "This app is slick. Right to the point, easy to use, great UI, reliable — never crashed. Big up to the dev who's listening to users for new ideas.",
+    author: "Gamil",
+    app: "Vento",
+    source: "Google Play",
+  },
+];
+
+const rowB: Review[] = [
+  {
+    quote: "When an app is made for the people, by the people, you know.",
+    author: "IDANIELAI",
+    app: "Intermittent",
+    source: "App Store",
+  },
+  {
+    quote:
+      "The phase-based approach helps me understand my fasts better, and the educational content is surprisingly well researched.",
+    author: "Manisha B.",
+    app: "Intermittent",
+    source: "Google Play",
+  },
+  {
+    quote: "Great app with a great UI. It always has what you need.",
+    author: "Shubham",
+    app: "Vento",
+    source: "Google Play",
+  },
+  {
+    quote: "Easy to use, clean interface, and gentle education. Minimalist, no ads, no subscription.",
+    author: "User2573",
+    app: "Intermittent",
+    source: "App Store",
+  },
+];
+---
+
+<section class="reviews">
+  <div class="container reviews-head">
+    <p class="eyebrow" data-reveal>What humans say</p>
+    <h2 class="reviews-title" data-reveal>
+      Loved, <em class="serif-i">verbatim.</em>
+    </h2>
+    <p class="reviews-sub" data-reveal>Real reviews from the Play Store and App Store. We reply to every one.</p>
+  </div>
+
+  {
+    [
+      { reviews: rowA, dir: "left" },
+      { reviews: rowB, dir: "right" },
+    ].map(({ reviews, dir }) => (
+      <div class={`review-row row-${dir}`}>
+        <div class="review-track" data-review-track>
+          {[0, 1].map(() => (
+            <div class="review-group">
+              {reviews.map((r) => (
+                <figure class="review-card">
+                  <div class="review-stars" aria-label="5 out of 5 stars">
+                    ★★★★★
+                  </div>
+                  <blockquote>“{r.quote}”</blockquote>
+                  <figcaption>
+                    <span class="review-author">{r.author}</span>
+                    <span class="review-meta">
+                      {r.app} · {r.source}
+                    </span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    ))
+  }
+</section>
+
+<style>
+  .reviews {
+    padding: var(--section-pad) 0;
+    overflow: clip;
+  }
+
+  .reviews-head {
+    margin-bottom: clamp(3rem, 7vh, 5rem);
+  }
+
+  .reviews-title {
+    margin-top: 1.25rem;
+    font-size: clamp(2.6rem, 6vw, 5.5rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .reviews-sub {
+    margin-top: 1.25rem;
+    color: var(--ink-dim);
+    font-weight: 300;
+    max-width: 28rem;
+  }
+
+  .review-row {
+    margin-top: 1.25rem;
+  }
+
+  .review-track {
+    display: flex;
+    width: max-content;
+    animation: review-scroll 45s linear infinite;
+  }
+
+  .row-right .review-track {
+    animation-direction: reverse;
+  }
+
+  .review-row:hover .review-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes review-scroll {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .review-group {
+    display: flex;
+    gap: 1.25rem;
+    padding-right: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  .review-card {
+    width: clamp(19rem, 28vw, 26rem);
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    padding: clamp(1.4rem, 2vw, 2rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .review-stars {
+    color: var(--ink);
+    letter-spacing: 0.25em;
+    font-size: 0.8rem;
+  }
+
+  .review-card blockquote {
+    font-size: 0.98rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--ink-dim);
+    flex: 1;
+  }
+
+  .review-card figcaption {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
+  .review-author {
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  .review-meta {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .review-track {
+      animation: none;
+    }
+  }
+</style>

@@ -1,0 +1,99 @@
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader-inner">
+    <div class="preloader-count" id="preloader-count">
+      <span class="preloader-num" id="preloader-num">100</span><span class="preloader-unit">kb</span>
+    </div>
+    <div class="preloader-brand" id="preloader-brand">
+      <span class="preloader-wordmark">zero<b>kb</b></span>
+    </div>
+    <div class="preloader-bar" aria-hidden="true">
+      <span class="preloader-bar-fill" id="preloader-bar"></span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .preloader-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .preloader-count {
+    display: flex;
+    align-items: baseline;
+    gap: 0.25rem;
+    font-family: var(--font-logo);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .preloader-num {
+    font-size: clamp(4rem, 10vw, 7.5rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .preloader-unit {
+    font-size: clamp(1.2rem, 2.6vw, 2rem);
+    font-weight: 500;
+    color: var(--ink-faint);
+  }
+
+  .preloader-brand {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+  }
+
+  .preloader-wordmark {
+    font-family: var(--font-logo);
+    font-size: clamp(2.6rem, 6.5vw, 5rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .preloader-wordmark b {
+    font-weight: 600;
+    color: var(--ink-dim);
+  }
+
+  .preloader-bar {
+    width: min(16rem, 60vw);
+    height: 1px;
+    background: var(--line);
+    overflow: hidden;
+  }
+
+  .preloader-bar-fill {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: var(--ink);
+    transform-origin: right;
+    transform: scaleX(1);
+  }
+
+  /* only show when JS will be there to dismiss it */
+  html:not(.has-js) .preloader,
+  html.reduced-motion .preloader {
+    display: none;
+  }
+</style>
