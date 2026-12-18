@@ -1,0 +1,131 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Nav from "../../components/Nav.astro";
+import AppShowcase from "../../components/AppShowcase.astro";
+import Footer from "../../components/Footer.astro";
+import { lanternNight } from "../../data/lantern-night";
+
+const shots = [
+  { img: "festival", alt: "The festival at night with lantern boats, a paper dragon and paper umbrellas", text: "Build your own festival" },
+  { img: "route", alt: "A winding street of numbered lanterns leading to a treasure chest", text: "Walk it street by street" },
+  { img: "special", alt: "A level with a locked lantern among glass lanterns", text: "Meet special lanterns" },
+  { img: "skins", alt: "A card with brass, copper, jade and rosewood lantern frames", text: "Collect lantern skins" },
+];
+---
+
+<Layout
+  title="Lantern Night — a calm light-sorting puzzle"
+  description="Pour glowing light into lanterns in a calm, beautiful night-festival puzzle. Coming soon to Google Play."
+  image="/lantern-night/card.jpg"
+>
+  <Nav home="/" />
+  <main class="game">
+    <AppShowcase {...lanternNight} heading="h1" index="Game — coming soon to Google Play" />
+
+    <section class="shots container" aria-label="Screenshots">
+      {
+        shots.map((s) => (
+          <figure class="shot">
+            <img src={`/lantern-night/${s.img}.webp`} alt={s.alt} width="720" height="1600" loading="lazy" decoding="async" />
+            <figcaption>{s.text}</figcaption>
+          </figure>
+        ))
+      }
+    </section>
+
+    <section class="facts container">
+      <h2>Good to know</h2>
+      <dl>
+        <div>
+          <dt>Price</dt>
+          <dd>Free to play, with ads and optional purchases. Every level can be finished without paying.</dd>
+        </div>
+        <div>
+          <dt>Ages</dt>
+          <dd>Made for players aged 13 and over.</dd>
+        </div>
+        <div>
+          <dt>Colour-blind friendly</dt>
+          <dd>Every light has its own pattern, so you never have to tell colours apart.</dd>
+        </div>
+        <div>
+          <dt>Help</dt>
+          <dd><a href="mailto:support@zerokb.co">support@zerokb.co</a></dd>
+        </div>
+        <div>
+          <dt>Privacy</dt>
+          <dd><a href="/lantern-night/privacy/">Read the privacy policy</a></dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .game {
+    background: #0e1030;
+    color: #f6ecd6;
+  }
+
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 2.5vw, 2.25rem);
+    padding-bottom: var(--section-pad);
+  }
+
+  .shot img {
+    width: 100%;
+    height: auto;
+    border-radius: clamp(0.9rem, 1.6vw, 1.5rem);
+  }
+
+  .shot figcaption {
+    margin-top: 1rem;
+    color: rgba(246, 236, 214, 0.72);
+  }
+
+  .facts {
+    padding-bottom: var(--section-pad);
+  }
+
+  .facts h2 {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: clamp(1.75rem, 4vh, 2.75rem);
+  }
+
+  .facts dl > div {
+    display: grid;
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    gap: 0.35rem 2rem;
+    padding-block: 1.1rem;
+    border-top: 1px solid rgba(246, 236, 214, 0.14);
+  }
+
+  .facts dd {
+    color: rgba(246, 236, 214, 0.78);
+    font-weight: 300;
+    max-width: 38rem;
+  }
+
+  .facts a {
+    color: #ffd27a;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (max-width: 899px) {
+    .shots {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 2rem;
+    }
+
+    .facts dl > div {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

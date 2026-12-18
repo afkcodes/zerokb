@@ -17,6 +17,8 @@ interface Link {
 interface Props {
   index: string;
   name: string;
+  /** "h1" on a product's own page */
+  heading?: "h1" | "h2";
   tagline: string;
   description: string;
   screen: { img: string; alt: string };
@@ -37,6 +39,7 @@ interface Props {
 const {
   index,
   name,
+  heading: Heading = "h2",
   tagline,
   description,
   screen,
@@ -50,7 +53,7 @@ const {
   accent,
   line,
 } = Astro.props;
-const id = name.toLowerCase();
+const id = name.toLowerCase().replace(/\s+/g, "-");
 ---
 
 <section
@@ -64,7 +67,7 @@ const id = name.toLowerCase();
     <div class="stage">
       <div class="stage-head">
         <p class="stage-index" data-reveal>{index}</p>
-        <h2 class="stage-name" data-reveal>{name}</h2>
+        <Heading class="stage-name" data-reveal>{name}</Heading>
         <p class="stage-tagline serif-i" data-reveal>{tagline}</p>
       </div>
 

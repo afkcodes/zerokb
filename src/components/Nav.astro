@@ -1,8 +1,17 @@
+---
+interface Props {
+  /** "/" on pages other than the home page, so the links lead back to its sections */
+  home?: string;
+}
+
+const { home = "" } = Astro.props;
+---
+
 <header class="nav" id="site-nav">
-  <a class="nav-brand" href="#top" aria-label="zerokb home">zero<b>kb</b></a>
+  <a class="nav-brand" href={`${home}#top`} aria-label="zerokb home">zero<b>kb</b></a>
   <nav class="nav-links" aria-label="Primary">
-    <a href="#work">Work</a>
-    <a href="#ethos">Ethos</a>
+    <a href={`${home}#work`}>Work</a>
+    <a href={`${home}#ethos`}>Ethos</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>

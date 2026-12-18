@@ -4,11 +4,14 @@ import "../styles/global.css";
 interface Props {
   title?: string;
   description?: string;
+  /** preview picture for shared links, as a path on this site */
+  image?: string;
 }
 
 const {
   title = "zerokb — products that humans love",
   description = "zerokb is a software studio building user-first products. No ads, no dark patterns, no bloat — just software that respects the people who use it.",
+  image,
 } = Astro.props;
 ---
 
@@ -22,6 +25,7 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    {image && <meta property="og:image" content={new URL(image, Astro.site).href} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
