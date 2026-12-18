@@ -17,55 +17,68 @@ const shots = [
   title="Lantern Night — a calm light-sorting puzzle"
   description="Pour glowing light into lanterns in a calm, beautiful night-festival puzzle. Coming soon to Google Play."
   image="/lantern-night/card.jpg"
+  themeColor="#0e1030"
 >
   <Nav home="/" />
-  <main class="game">
-    <AppShowcase {...lanternNight} heading="h1" index="Game — coming soon to Google Play" />
+  <div class="game">
+    <main>
+      <AppShowcase {...lanternNight} heading="h1" index="Game — coming soon to Google Play" />
 
-    <section class="shots container" aria-label="Screenshots">
-      {
-        shots.map((s) => (
-          <figure class="shot">
-            <img src={`/lantern-night/${s.img}.webp`} alt={s.alt} width="720" height="1600" loading="lazy" decoding="async" />
-            <figcaption>{s.text}</figcaption>
-          </figure>
-        ))
-      }
-    </section>
+      <section class="shots container" aria-label="Screenshots">
+        {
+          shots.map((s) => (
+            <figure class="shot">
+              <img src={`/lantern-night/${s.img}.webp`} alt={s.alt} width="720" height="1600" loading="lazy" decoding="async" />
+              <figcaption>{s.text}</figcaption>
+            </figure>
+          ))
+        }
+      </section>
 
-    <section class="facts container">
-      <h2>Good to know</h2>
-      <dl>
-        <div>
-          <dt>Price</dt>
-          <dd>Free to play, with ads and optional purchases. Every level can be finished without paying.</dd>
-        </div>
-        <div>
-          <dt>Ages</dt>
-          <dd>Made for players aged 13 and over.</dd>
-        </div>
-        <div>
-          <dt>Colour-blind friendly</dt>
-          <dd>Every light has its own pattern, so you never have to tell colours apart.</dd>
-        </div>
-        <div>
-          <dt>Help</dt>
-          <dd><a href="mailto:support@zerokb.co">support@zerokb.co</a></dd>
-        </div>
-        <div>
-          <dt>Privacy</dt>
-          <dd><a href="/lantern-night/privacy/">Read the privacy policy</a></dd>
-        </div>
-      </dl>
-    </section>
-  </main>
-  <Footer />
+      <section class="facts container">
+        <h2>Good to know</h2>
+        <dl>
+          <div>
+            <dt>Price</dt>
+            <dd>Free to play, with ads and optional purchases. Every level can be finished without paying.</dd>
+          </div>
+          <div>
+            <dt>Ages</dt>
+            <dd>Made for players aged 13 and over.</dd>
+          </div>
+          <div>
+            <dt>Colour-blind friendly</dt>
+            <dd>Every light has its own pattern, so you never have to tell colours apart.</dd>
+          </div>
+          <div>
+            <dt>Help</dt>
+            <dd><a href="mailto:support@zerokb.co">support@zerokb.co</a></dd>
+          </div>
+          <div>
+            <dt>Privacy</dt>
+            <dd><a href="/lantern-night/privacy/">Read the privacy policy</a></dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+    <Footer />
+  </div>
 </Layout>
 
 <style>
-  .game {
+  /* the night runs from the top of the page to the end of the footer, and past it when a phone overscrolls */
+  :global(body) {
     background: #0e1030;
-    color: #f6ecd6;
+  }
+
+  .game {
+    --bg: #0e1030;
+    --ink: #f6ecd6;
+    --ink-dim: rgba(246, 236, 214, 0.72);
+    --ink-faint: rgba(246, 236, 214, 0.55);
+    --line: rgba(246, 236, 214, 0.14);
+    background: var(--bg);
+    color: var(--ink);
   }
 
   .shots {

@@ -6,12 +6,15 @@ interface Props {
   description?: string;
   /** preview picture for shared links, as a path on this site */
   image?: string;
+  /** the colour of a phone browser's bar, for a page with its own background */
+  themeColor?: string;
 }
 
 const {
   title = "zerokb — products that humans love",
   description = "zerokb is a software studio building user-first products. No ads, no dark patterns, no bloat — just software that respects the people who use it.",
   image,
+  themeColor = "#161412",
 } = Astro.props;
 ---
 
@@ -21,7 +24,7 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#161412" />
+    <meta name="theme-color" content={themeColor} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
