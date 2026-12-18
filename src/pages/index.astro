@@ -9,6 +9,7 @@ import AppShowcase from "../components/AppShowcase.astro";
 import Reviews from "../components/Reviews.astro";
 import Principles from "../components/Principles.astro";
 import Footer from "../components/Footer.astro";
+import { lanternNight } from "../data/lantern-night";
 ---
 
 <Layout>
@@ -21,7 +22,7 @@ import Footer from "../components/Footer.astro";
 
     <div class="work-intro container" id="work">
       <p class="eyebrow" data-reveal>Selected work</p>
-      <h2 data-reveal>Two apps. Zero compromises.</h2>
+      <h2 data-reveal>Two apps and a game.</h2>
     </div>
 
     <AppShowcase
@@ -103,6 +104,12 @@ import Footer from "../components/Footer.astro";
       inkDim="rgba(232, 227, 216, 0.6)"
       accent="#c96a5d"
       line="rgba(232, 227, 216, 0.12)"
+    />
+
+    <AppShowcase
+      {...lanternNight}
+      index="03 — Game"
+      links={[{ label: "About the game", href: "/lantern-night/" }]}
     />
 
     <Reviews />
