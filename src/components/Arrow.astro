@@ -1,0 +1,12 @@
+---
+interface Props {
+  to?: "up" | "right" | "down" | "left" | "out";
+  size?: number;
+}
+const { to = "out", size = 20 } = Astro.props;
+const degrees = { up: -90, right: 0, down: 90, left: 180, out: -45 };
+---
+
+<svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path transform={`rotate(${degrees[to]} 12 12)`} d="M3 12h18m-7-7 7 7-7 7" />
+</svg>

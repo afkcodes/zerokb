@@ -1,0 +1,39 @@
+/* The same three colour fields appear behind the devices in the catalogue and on their pages. */
+.vento {
+  view-transition-name: vento;
+  background: linear-gradient(145deg, #d4dbff, #aebcff);
+}
+
+.intermittent {
+  view-transition-name: intermittent;
+  background: linear-gradient(145deg, #ffe0c9, #ffb8a1);
+}
+
+.lantern-night {
+  view-transition-name: lantern-night;
+  color: #fff;
+  background: radial-gradient(ellipse at bottom, #7776bd, #393675 64%, #24224f);
+}
+
+.lantern-night::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle, #fff3bc 1px, transparent 1.6px) 26px 8px / 89px 117px,
+    radial-gradient(circle, #fff8 1px, transparent 1.4px) 9px 19px / 77px 87px,
+    radial-gradient(circle, #f9e7ff99 .8px, transparent 1.3px) 0 0 / 54px 59px;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent 8%, black 50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  ::view-transition-group(vento),
+  ::view-transition-group(intermittent),
+  ::view-transition-group(lantern-night) {
+    animation-duration: .35s;
+    animation-timing-function: var(--ease);
+  }
+}

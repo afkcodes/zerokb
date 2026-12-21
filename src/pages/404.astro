@@ -1,57 +1,37 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Nav from "../components/Nav.astro";
+import Arrow from "../components/Arrow.astro";
+import PixelButton from "../components/PixelButton.astro";
 ---
 
-<Layout title="404 — zerokb">
-  <Nav />
-  <main class="lost">
-    <p class="eyebrow">404</p>
-    <h1>0kb found <em class="serif-i">here.</em></h1>
-    <p class="lost-sub">This page doesn't exist — which is very on-brand, but probably not what you wanted.</p>
-    <a class="lost-home" href="/">Back home <span aria-hidden="true">↗</span></a>
-  </main>
+<Layout title="Page not found — zerokb">
+  <section>
+    <div class="container">
+      <div>
+        <p class="mono">404 / Page not found</p>
+        <h1>0kb found here.</h1>
+        <a class="pill" href="/">Back home <Arrow to="right" /></a>
+      </div>
+      <PixelButton />
+    </div>
+  </section>
 </Layout>
 
 <style>
-  .lost {
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
+  section { overflow: clip; }
+  .container {
+    padding-block: var(--section-space);
+    display: grid;
+    grid-template-columns: 54% 46%;
     align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 0 var(--gutter);
-    gap: 1.5rem;
   }
-
   h1 {
-    font-size: clamp(2.6rem, 7vw, 6rem);
-    font-weight: 400;
-    letter-spacing: -0.03em;
-    line-height: 1;
+    font-size: clamp(3.8rem, 7vw, 7rem);
+    max-width: 10ch;
+    margin-block: 1rem 2.25rem;
   }
-
-  .lost-sub {
-    color: var(--ink-dim);
-    font-weight: 300;
-    max-width: 28rem;
-  }
-
-  .lost-home {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.9rem 1.8rem;
-    border: 1px solid var(--line);
-    border-radius: 99px;
-    transition:
-      background 0.35s var(--ease-out),
-      color 0.35s var(--ease-out);
-  }
-
-  .lost-home:hover {
-    background: var(--ink);
-    color: var(--bg);
+  @media (max-width: 700px) {
+    .container { grid-template-columns: 1fr; text-align: center; gap: 3.5rem; }
+    h1 { margin-inline: auto; }
   }
 </style>

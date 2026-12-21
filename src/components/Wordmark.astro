@@ -1,0 +1,30 @@
+---
+import Logo from "../assets/zerokb.svg";
+---
+
+<a class="wordmark" href="/" aria-label="zerokb home">
+  <Logo color="inherit" aria-hidden="true" />
+</a>
+
+<style>
+  .wordmark {
+    display: block;
+    width: clamp(7.25rem, 10.8vw, 9.75rem);
+  }
+
+  .wordmark :global(svg) {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .wordmark :global(svg > path:first-of-type) {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform .5s var(--ease);
+  }
+
+  .wordmark:hover :global(svg > path:first-of-type) {
+    transform: rotate(180deg);
+  }
+</style>

@@ -1,0 +1,200 @@
+---
+import "../styles/product-art.css";
+import Phone from "./Phone.astro";
+import Arrow from "./Arrow.astro";
+import { products } from "../data/products";
+---
+
+<section class="products container" id="work" aria-labelledby="work-title">
+  <div class="heading">
+    <h2 id="work-title">Our products</h2>
+    <div class="filters" role="group" aria-label="Filter products" hidden>
+      {["All", "Apps", "Games"].map((label) => (
+        <button aria-pressed={label === "All"}>{label}</button>
+      ))}
+    </div>
+  </div>
+  <ul aria-live="polite" data-filter="All">
+    {products.map((product) => (
+      <li id={`work-${product.id}`} data-type={product.type}>
+        <a href={`/${product.id}/`} class:list={["product", product.id]}>
+          <div>
+            <h3>{product.name}</h3>
+            <p>{product.category}</p>
+            {product.type === "Games" && (
+              <div class="game-info">
+                <p>{product.description}</p>
+                <strong>Coming soon to Google Play</strong>
+              </div>
+            )}
+          </div>
+          <span class="open"><Arrow size={23} /></span>
+          <div class="preview"><Phone {product} preview /></div>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<script>
+  const filters = document.querySelector<HTMLElement>(".filters")!;
+  const buttons = filters.querySelectorAll("button");
+  const list = document.querySelector<HTMLElement>("#work ul")!;
+  const products = list.querySelectorAll<HTMLElement>("[data-type]");
+  filters.hidden = false;
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const filter = button.textContent.trim();
+      list.dataset.filter = filter;
+      buttons.forEach((other) => other.setAttribute("aria-pressed", String(button === other)));
+      products.forEach((card) => {
+        card.hidden = filter !== "All" && card.dataset.type !== filter;
+      });
+    });
+  });
+</script>
+
+<style>
+  .products {
+    border-top: 1px solid var(--line);
+    padding-block: clamp(2.25rem, 2.8vw, 3.4rem) var(--section-space);
+  }
+
+  .heading, .product {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .heading {
+    align-items: center;
+    margin-bottom: clamp(1.65rem, 2.3vw, 2.5rem);
+  }
+
+  .filters:not([hidden]) {
+    display: flex;
+    gap: .35rem;
+  }
+
+  button {
+    border: 1px solid transparent;
+    border-radius: 100px;
+    padding: .5rem 1.15rem;
+    font-weight: 530;
+    font-size: .92rem;
+    transition: background .25s, color .25s;
+  }
+
+  button:hover { background: #eae9e5; }
+  button[aria-pressed="true"] { background: var(--ink); color: white; }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 1.6vw, 1.65rem);
+    list-style: none;
+  }
+
+  li { container-type: inline-size; }
+
+  .product {
+    aspect-ratio: .87;
+    position: relative;
+    overflow: hidden;
+    border-radius: 6cqw;
+    padding: 8cqw;
+    align-items: flex-start;
+    isolation: isolate;
+  }
+
+  h3 {
+    font-size: 8.9cqw;
+    letter-spacing: -.06em;
+  }
+
+  .product p {
+    font-size: max(.82rem, 4cqw);
+    margin-top: 1.1cqw;
+    opacity: .78;
+    font-weight: 450;
+  }
+
+  .open {
+    display: grid;
+    place-items: center;
+    width: 10.8cqw;
+    aspect-ratio: 1;
+    background: #fff9;
+    border-radius: 50%;
+    transition: background .3s, color .3s, transform .3s var(--ease);
+  }
+
+  .open :global(svg) { width: 57%; }
+  .lantern-night .open { background: #ffffff26; }
+
+  .preview {
+    --angle: -8deg;
+    position: absolute;
+    width: 65%;
+    top: 28%;
+    left: 20%;
+    transform: rotate(var(--angle));
+    transition: transform .6s var(--ease);
+  }
+
+  .intermittent .preview { --angle: 7deg; left: 15%; }
+  .lantern-night .preview { --angle: -6deg; }
+
+  .product:hover .preview, .product:focus-visible .preview {
+    transform: translateY(-4%) rotate(0) scale(1.015);
+  }
+  .product:hover .open { background: white; color: var(--ink); transform: rotate(10deg); }
+  .game-info { display: none; }
+
+  @media (min-width: 701px) {
+    [data-filter="Apps"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    [data-filter="Apps"] .product { aspect-ratio: 1.33; padding: 5.2cqw; border-radius: 4cqw; }
+    [data-filter="Apps"] h3 { font-size: 5.9cqw; }
+    [data-filter="Apps"] p { font-size: max(.82rem, 2.65cqw); margin-top: .75cqw; }
+    [data-filter="Apps"] .open { width: 7.1cqw; }
+    [data-filter="Apps"] .preview { width: 46%; left: 27%; top: 29%; }
+
+    [data-filter="Games"] { grid-template-columns: 1fr; }
+    [data-filter="Games"] .product {
+      aspect-ratio: 2.7;
+      border-radius: 2cqw;
+      padding: 4cqw;
+    }
+    [data-filter="Games"] .product::before {
+      mask-image: linear-gradient(100deg, transparent 42%, black 70%);
+    }
+    [data-filter="Games"] .product > div:first-child { align-self: center; }
+    [data-filter="Games"] h3 { font-size: 4cqw; }
+    [data-filter="Games"] p { font-size: max(.875rem, 1.4cqw); margin-top: .5cqw; }
+    [data-filter="Games"] .open { width: max(32px, 3.6cqw); }
+    [data-filter="Games"] .preview { width: 27%; top: 12%; left: 58%; }
+    [data-filter="Games"] .game-info {
+      display: grid;
+      gap: 2cqw;
+      margin-top: 2cqw;
+      width: 45cqw;
+    }
+    .game-info strong { font-size: max(.875rem, 1.35cqw); font-weight: 570; }
+  }
+
+  @media (min-width: 701px) and (max-width: 950px) {
+    [data-filter="Games"] .product { aspect-ratio: 2.3; }
+    [data-filter="Games"] .preview { width: 31%; left: 55%; }
+  }
+
+  @media (max-width: 700px) {
+    .heading { flex-wrap: wrap; gap: 1.3rem; }
+    button { font-size: .87rem; padding: .5rem .9rem; }
+    ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    ul { grid-template-columns: 1fr; gap: 1.4rem; }
+    .heading { flex-direction: column; align-items: start; }
+    .product { aspect-ratio: .99; }
+    .preview { top: 31%; }
+  }
+</style>

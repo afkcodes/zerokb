@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0a0a09"/>
-  <text x="30" y="43" font-family="Georgia, serif" font-style="italic" font-size="32" fill="#f1ede2" text-anchor="middle">0</text>
-  <circle cx="47" cy="19" r="4.5" fill="#5b6ef5"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#ff4824" d="M0 44V30Q0 0 30 0H51Q64 0 64 12L27 49H34Q49 49 49 35L64 20V34Q64 64 34 64H13Q0 64 0 52L37 15H30Q15 15 15 29Z"/></svg>

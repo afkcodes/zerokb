@@ -1,0 +1,225 @@
+---
+import "@fontsource/caveat/latin-500.css";
+
+// Each row is painted from the back to the front so the keys overlap in depth.
+const patterns = {
+  heart: [
+    ".###...###.",
+    "#####.#####",
+    "###########",
+    "###########",
+    "###########",
+    ".#########.",
+    "..#######..",
+    "...#####...",
+    "....###....",
+    ".....#.....",
+  ],
+  visitor: [
+    "..#.....#..",
+    "...#...#...",
+    "..#######..",
+    ".#########.",
+    "###.###.###",
+    "###########",
+    "#.#######.#",
+    "#.#.....#.#",
+    "...##.##...",
+    "...........",
+  ],
+  smile: [
+    "...#####...",
+    ".#########.",
+    ".#########.",
+    "###.###.###",
+    "###.###.###",
+    "###########",
+    "##.#####.##",
+    ".##.....##.",
+    ".#########.",
+    "...#####...",
+  ],
+};
+const shapes = Object.keys(patterns) as (keyof typeof patterns)[];
+---
+
+<div class="playground">
+  <button class="toy" aria-label="Change pixel shape" aria-describedby="shape" disabled data-shape="heart" data-shapes={shapes.join(" ")}>
+    <span class="keys" aria-hidden="true">
+      {patterns.heart.map((row, y) =>
+        [...row].map((_, x) => {
+          const visible = shapes.filter((shape) => patterns[shape][y][x] === "#");
+          return visible.length > 0 && (
+            <span
+              class:list={["key", ...visible]}
+              style={`--x:${x};--y:${y};--tone:${(x * 7 + y * 3) % 5};--order:${Math.abs(x - 5) + Math.abs(y - 4)}`}
+            ><span></span></span>
+          );
+        })
+      )}
+    </span>
+    <span class="hint" aria-hidden="true">
+      <svg viewBox="0 0 77 44" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M74 28C59 41 32 46 6 5M4 18 5 4l14 4" />
+      </svg>
+      <span class="mouse">Click me!</span><span class="touch">Tap me!</span>
+    </span>
+  </button>
+  <span id="shape" class="sr-only" aria-live="polite">A red pixel heart</span>
+</div>
+
+<script>
+  const toy = document.querySelector<HTMLButtonElement>(".toy")!;
+  const shapes = toy.dataset.shapes!.split(" ");
+  const descriptions = ["A red pixel heart", "A blue pixel alien", "A yellow smiley face"];
+  let index = 0;
+  toy.disabled = false;
+  toy.addEventListener("click", () => {
+    index = (index + 1) % shapes.length;
+    toy.dataset.shape = shapes[index];
+    document.querySelector("#shape")!.textContent = descriptions[index];
+  });
+</script>
+
+<style>
+  .playground {
+    position: relative;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+    width: 100%;
+  }
+
+  .playground::before {
+    content: "";
+    position: absolute;
+    inset: -12% -20%;
+    background: radial-gradient(circle, #40352232 1px, transparent 1.3px) center / 20px 20px;
+    mask-image: radial-gradient(ellipse closest-side, black 45%, transparent);
+    z-index: -1;
+  }
+
+  .toy {
+    --hue: 9;
+    --sat: 100%;
+    display: block;
+    position: relative;
+    font-size: min(3vw, 2.85rem);
+    width: 11em;
+    height: 10em;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transform: translate(-2%, 3%);
+  }
+
+  .toy[data-shape="visitor"] {
+    --hue: 230;
+    --sat: 96%;
+  }
+
+  .toy[data-shape="smile"] {
+    --hue: 43;
+  }
+
+  .toy:disabled { cursor: auto; }
+  .toy:disabled .hint, .toy:not([data-shape="heart"]) .hint { visibility: hidden; }
+
+  .keys {
+    position: absolute;
+    inset: 0;
+    transform: matrix(.97, .16, -.24, .90, 0, 0);
+    filter: drop-shadow(.09em .16em .09em #51280e24)
+            drop-shadow(.3em .64em .38em #5f311d26)
+            drop-shadow(.4em 1.1em .8em #57342013);
+    transition: transform .45s var(--ease);
+  }
+
+  .key {
+    position: absolute;
+    top: calc(var(--y) * 1em);
+    left: calc(var(--x) * 1em);
+    width: .97em;
+    height: .97em;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(.23em, .4em) scale(.3);
+    --delay: calc(var(--order) * 23ms);
+    transition: transform .32s var(--ease) var(--delay), opacity .24s var(--delay), translate .3s var(--ease);
+  }
+
+  [data-shape="heart"] .heart,
+  [data-shape="visitor"] .visitor,
+  [data-shape="smile"] .smile {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(0,0);
+  }
+
+  .key::before, .key span {
+    content: "";
+    position: absolute;
+    border-radius: .055em;
+    transition: background-color .36s var(--delay);
+  }
+
+  /* The two sides meet at the same angle as the .23em by .4em extrusion. */
+  .key::before {
+    inset: .02em -.23em -.4em .015em;
+    clip-path: polygon(0 0, .935em 0, 100% .4em, 100% 100%, .23em 100%, 0 .93em);
+    background-color: hsl(calc(var(--hue) - 3) var(--sat) 47%);
+    background-image: conic-gradient(from -30deg at 100% 100%, #5305000a, #fff2 30deg, #3d010037 270deg, #4c010055);
+  }
+
+  .key span {
+    inset: 0;
+    z-index: 1;
+    background-color: hsl(var(--hue) var(--sat) calc(61% + (var(--tone) - var(--x) - var(--y)) * .46%));
+    background-image: linear-gradient(135deg, #ffffff0f, transparent 80%);
+    box-shadow: inset .025em .025em .025em #ffffff4a, inset -.016em -.02em .02em #77160018;
+  }
+
+  .hint {
+    position: absolute;
+    left: 80%;
+    top: 81%;
+    display: flex;
+    flex-direction: column;
+    color: #353531;
+    font: 500 clamp(1.15rem, 1.8vw, 1.7rem)/1 "Caveat", cursive;
+    white-space: nowrap;
+    transform: rotate(-8deg);
+    transition: transform .4s var(--ease);
+  }
+
+  .hint svg {
+    width: 2.75em;
+    transform: translate(-46%, .1em) rotate(12deg);
+  }
+
+  .touch { display: none; }
+  @media (pointer: coarse) {
+    .touch { display: block; }
+    .mouse { display: none; }
+  }
+
+  @media (hover: hover) {
+    .toy:enabled .key:hover {
+      translate: .055em .1em;
+      transition-duration: .12s;
+    }
+    .toy:enabled:hover .keys {
+      transform: translateY(-.19em) matrix(.98, .11, -.19, .92, 0, 0);
+    }
+    .toy:hover .hint { transform: translateY(.12em) rotate(-3deg); }
+  }
+
+  .toy:enabled:active .keys {
+    transition-duration: .1s;
+    transform: translateY(.15em) scale(.96) matrix(.97, .16, -.24, .90, 0, 0);
+  }
+
+  @media (max-width: 700px) {
+    .toy { font-size: min(6vw, 1.8rem); }
+    .hint { left: 86%; top: 77%; }
+  }
+</style>

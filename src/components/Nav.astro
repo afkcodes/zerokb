@@ -1,63 +1,168 @@
 ---
-interface Props {
-  /** "/" on pages other than the home page, so the links lead back to its sections */
-  home?: string;
-}
+import Wordmark from "./Wordmark.astro";
+import Arrow from "./Arrow.astro";
 
-const { home = "" } = Astro.props;
+const sections = [
+  { id: "work", label: "Products" },
+  { id: "ethos", label: "Studio" },
+  { id: "reviews", label: "Reviews" },
+];
 ---
 
-<header class="nav" id="site-nav">
-  <a class="nav-brand" href={`${home}#top`} aria-label="zerokb home">zero<b>kb</b></a>
-  <nav class="nav-links" aria-label="Primary">
-    <a href={`${home}#work`}>Work</a>
-    <a href={`${home}#ethos`}>Ethos</a>
-    <a href="#contact">Contact</a>
+<header class="site-header container">
+  <Wordmark />
+  <button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation" hidden>
+    <span></span><span></span>
+  </button>
+  <nav aria-label="Primary" id="navigation">
+    {sections.map(({ id, label }) => <a href={`/#${id}`}>{label}</a>)}
   </nav>
+  <a class="hello pill" href="#contact">Say hello <Arrow size={19} /></a>
 </header>
 
+<script>
+  const menu = document.querySelector<HTMLButtonElement>(".menu")!;
+  const header = menu.closest("header")!;
+  menu.hidden = false;
+  function openMenu(open: boolean) {
+    menu.setAttribute("aria-expanded", String(open));
+    header.classList.toggle("open", open);
+  }
+  menu.addEventListener("click", () => openMenu(!header.classList.contains("open")));
+  document.addEventListener("click", (event) => {
+    if (!menu.contains(event.target as Node)) openMenu(false);
+  });
+  header.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && header.classList.contains("open")) {
+      openMenu(false);
+      menu.focus();
+    }
+  });
+  header.addEventListener("focusout", (event) => {
+    if (!header.contains(event.relatedTarget as Node)) openMenu(false);
+  });
+</script>
+
 <style>
-  .nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 1000;
-    display: flex;
+  .site-header {
+    position: relative;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: space-between;
-    padding: clamp(1rem, 2.5vw, 1.75rem) var(--gutter);
-    mix-blend-mode: difference;
-    color: #ece7db;
+    padding-block: clamp(1.4rem, 2.1vw, 2.2rem);
   }
 
-  .nav-brand {
-    font-family: var(--font-logo);
-    font-size: 1.15rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-
-  .nav-brand b {
-    font-weight: 600;
-    opacity: 0.55;
-  }
-
-  .nav-links {
+  nav {
     display: flex;
-    gap: clamp(1.25rem, 3vw, 2.5rem);
+    gap: clamp(1.5rem, 3.2vw, 3.3rem);
   }
 
-  .nav-links a {
-    font-size: 0.8rem;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    opacity: 0.75;
-    transition: opacity 0.3s var(--ease-out);
+  nav a, .hello {
+    font-size: .96rem;
+    font-weight: 550;
+    letter-spacing: -.025em;
   }
 
-  .nav-links a:hover {
-    opacity: 1;
+  nav a {
+    position: relative;
+    padding-block: .5rem;
+  }
+
+  nav a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 .32rem;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s var(--ease);
+  }
+
+  nav a:hover::after { transform: scaleX(1); }
+
+  .hello {
+    justify-self: end;
+    min-height: 2.85rem;
+    gap: .75rem;
+    padding-inline: 1.25rem;
+    color: var(--ink);
+    background: transparent;
+  }
+
+  .hello:hover {
+    color: var(--paper);
+    background: var(--ink);
+  }
+
+  .hello:hover :global(svg) { transform: translate(2px, -2px); }
+
+  .menu { display: none; }
+
+  @media (max-width: 700px) {
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-block: 1.25rem;
+    }
+
+    .hello {
+      margin-left: auto;
+      padding-inline: .9rem;
+      min-height: 2.45rem;
+      gap: .4rem;
+      font-size: .875rem;
+    }
+
+    .menu:not([hidden]) {
+      display: grid;
+      order: 2;
+      align-content: center;
+      gap: 5px;
+      width: 42px;
+      height: 42px;
+      justify-content: center;
+      margin-right: -10px;
+    }
+
+    .menu span {
+      width: 22px;
+      height: 2px;
+      background: var(--ink);
+      transition: transform .2s;
+    }
+
+    .open span:first-child { transform: translateY(3.5px) rotate(45deg); }
+    .open span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+
+    nav {
+      order: 3;
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .site-header:has(.menu:not([hidden])) nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      flex-direction: column;
+      background: var(--paper);
+      border-block: 1px solid var(--line);
+      padding: 1.5rem var(--gutter);
+      left: calc(-1 * var(--gutter));
+      width: 100vw;
+      gap: .75rem;
+      box-shadow: 0 20px 20px -20px #19191730;
+    }
+
+    .site-header.open:has(.menu) nav { display: flex; }
+    .open nav a { font-size: 1.4rem; }
+  }
+
+  @media (max-width: 370px) {
+    .site-header { gap: .6rem; }
+    .hello { padding-inline: .7rem; }
   }
 </style>

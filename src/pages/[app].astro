@@ -1,0 +1,15 @@
+---
+import Layout from "../layouts/Layout.astro";
+import AppShowcase from "../components/AppShowcase.astro";
+import { apps } from "../data/products";
+
+export function getStaticPaths() {
+  return apps.map((product) => ({ params: { app: product.id }, props: { product } }));
+}
+
+const { product } = Astro.props;
+---
+
+<Layout title={`${product.name} — ${product.category} by zerokb`} description={product.description}>
+  <AppShowcase {product} />
+</Layout>

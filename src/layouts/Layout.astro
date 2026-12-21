@@ -1,20 +1,18 @@
 ---
 import "../styles/global.css";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
 
 interface Props {
   title?: string;
   description?: string;
-  /** preview picture for shared links, as a path on this site */
   image?: string;
-  /** the colour of a phone browser's bar, for a page with its own background */
-  themeColor?: string;
 }
 
 const {
-  title = "zerokb — products that humans love",
-  description = "zerokb is a software studio building user-first products. No dark patterns, no bloat — just software that respects the people who use it.",
+  title = "zerokb — Independent software studio",
+  description = "We’re zerokb, an independent software studio in Bengaluru. Explore Intermittent, Vento and Lantern Night, our two apps and a puzzle game.",
   image,
-  themeColor = "#161412",
 } = Astro.props;
 ---
 
@@ -24,36 +22,34 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content={themeColor} />
+    <meta name="theme-color" content="#faf9f6" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     {image && <meta property="og:image" content={new URL(image, Astro.site).href} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300..700&family=Syne:wght@500..800&display=swap"
-      rel="stylesheet"
-    />
     <title>{title}</title>
-    <script is:inline>
-      document.documentElement.classList.add("has-js");
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        document.documentElement.classList.add("reduced-motion");
-      }
-    </script>
   </head>
-  <body>
-    <div class="backdrop" aria-hidden="true">
-      <span class="orb orb-a"></span>
-      <span class="orb orb-b"></span>
-      <span class="orb orb-c"></span>
-    </div>
-    <div class="grain" aria-hidden="true"></div>
-    <slot />
-    <script>
-      import "../scripts/app";
-    </script>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <Nav />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
   </body>
 </html>
+
+<style>
+  .skip {
+    position: absolute;
+    top: -10rem;
+    left: 1rem;
+    padding: .8rem 1.5rem;
+    background: var(--ink);
+    color: white;
+    z-index: 10;
+  }
+
+  .skip:focus { top: 1rem; }
+</style>

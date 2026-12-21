@@ -1,92 +1,122 @@
-<footer class="footer" id="contact">
-  <div class="container footer-cta">
-    <p class="eyebrow" data-reveal>Say hello</p>
-    <h2 class="footer-title" data-reveal>
-      Have an idea humans<br />would <em class="serif-i">love?</em>
-    </h2>
-    <a class="footer-mail" href="mailto:hello@zerokb.co" data-reveal>
-      hello@zerokb.co <span aria-hidden="true">↗</span>
-    </a>
-  </div>
+---
+import Wordmark from "./Wordmark.astro";
+import Arrow from "./Arrow.astro";
+---
 
-  <div class="footer-bottom container">
-    <span>© 2026 zerokb. All rights reserved.</span>
-    <span>Made with care in Bengaluru.</span>
+<footer id="contact">
+  <div class="container">
+    <div class="contact">
+      <h2>Questions, ideas or just a hello?</h2>
+      <a class="mail" href="mailto:hello@zerokb.co">
+        hello@zerokb.co <Arrow size={84} />
+      </a>
+    </div>
+    <div class="bottom">
+      <Wordmark />
+      <p class="local">
+        <span class="clock" aria-hidden="true" hidden></span>
+        Bengaluru, India <time></time>
+      </p>
+      <span>© {new Date().getFullYear()} zerokb</span>
+      <a class="round" href="#top" aria-label="Back to top"><Arrow to="up" /></a>
+    </div>
   </div>
-
-  <div class="footer-watermark" aria-hidden="true" data-watermark>zerokb</div>
 </footer>
 
+<script>
+  const clock = document.querySelector<HTMLElement>(".clock")!;
+  const time = document.querySelector<HTMLTimeElement>(".local time")!;
+  const local = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+
+  function updateClock() {
+    const current = local.format(new Date());
+    const [hours, minutes] = current.split(":").map(Number);
+    time.textContent = current;
+    time.dateTime = current;
+    clock.style.setProperty("--hour", (hours * 30 + minutes / 2) + "deg");
+    clock.style.setProperty("--minute", minutes * 6 + "deg");
+    clock.hidden = false;
+  }
+
+  updateClock();
+  setInterval(updateClock, 10000);
+</script>
+
 <style>
-  .footer {
-    position: relative;
-    padding-top: var(--section-pad);
-    border-top: 1px solid var(--line);
-    overflow: clip;
+  footer {
+    --line: #ffffff36;
+    background: var(--ink);
+    color: var(--paper);
   }
-
-  .footer-cta {
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  .contact { padding-block: var(--section-space); }
+  h2 {
+    font-size: clamp(1.2rem, 2vw, 2rem);
+    letter-spacing: -.04em;
+    font-weight: 450;
+    color: #c7c6bf;
   }
-
-  .footer-title {
-    margin-top: 1.5rem;
-    font-size: clamp(2.8rem, 7vw, 6.5rem);
-    font-weight: 400;
-    line-height: 1.02;
-    letter-spacing: -0.03em;
-  }
-
-  .footer-mail {
-    margin-top: clamp(2rem, 5vh, 3.5rem);
+  .mail {
     display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
-    padding: 1.1rem 2.2rem;
-    border: 1px solid var(--line);
-    border-radius: 99px;
-    font-size: clamp(1rem, 1.5vw, 1.25rem);
-    transition:
-      background 0.35s var(--ease-out),
-      color 0.35s var(--ease-out);
+    gap: .35em;
+    margin: .18em 0 0 -.04em;
+    font-size: min(9.5vw, 9.1rem);
+    letter-spacing: -.075em;
+    line-height: 1.15;
+    font-weight: 580;
   }
-
-  .footer-mail:hover {
-    background: var(--ink);
-    color: var(--bg);
+  .mail :global(svg) {
+    width: .93em;
+    height: .93em;
+    color: var(--accent);
+    transition: transform .3s var(--ease);
   }
-
-  .footer-bottom {
+  .mail:hover :global(svg) { transform: translate(8%, -8%); }
+  .bottom {
     display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-    padding-block: clamp(6rem, 14vh, 10rem) 1.5rem;
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    position: relative;
-    z-index: 1;
+    align-items: center;
+    gap: 2.25rem;
+    padding-block: 2.25rem;
+    border-top: 1px solid var(--line);
+    font-size: .92rem;
   }
-
-  .footer-watermark {
+  .local {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin-left: auto;
+  }
+  time { font-variant-numeric: tabular-nums; }
+  .clock {
+    position: relative;
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .clock::before, .clock::after {
+    content: "";
     position: absolute;
-    bottom: -0.24em;
-    left: 50%;
-    translate: -50% 0;
-    font-family: var(--font-logo);
-    font-size: clamp(7rem, 21vw, 21rem);
-    font-weight: 600;
-    letter-spacing: -0.04em;
-    line-height: 1;
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(236, 231, 219, 0.1);
-    pointer-events: none;
-    user-select: none;
-    white-space: nowrap;
+    width: 2px;
+    border-radius: 2px;
+    left: calc(50% - 1px);
+    bottom: 50%;
+    height: 25%;
+    background: var(--ink);
+    transform-origin: center bottom;
+    transform: rotate(var(--hour));
+  }
+  .clock::after { height: 38%; transform: rotate(var(--minute)); }
+  .round:hover { background: var(--paper); color: var(--ink); }
+
+  @media (max-width: 700px) {
+    .bottom { display: grid; grid-template-columns: 1fr auto; gap: 1.25rem; }
+    .local { margin: 0; }
+    .round { grid-column: 2; grid-row: 1; justify-self: end; }
+    .bottom > span { grid-row: 3; color: #c7c6bf; }
   }
 </style>

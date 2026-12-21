@@ -1,91 +1,118 @@
 ---
 const principles = [
   {
-    num: "01",
-    title: "Humans first",
-    body: "Every feature has to serve the person holding the phone — not a growth metric, not an investor deck. If it doesn't, it doesn't ship.",
+    title: "Keep it small",
+    body: "We start with one job, like logging an expense. If a feature makes that job slower or harder to find, we leave it out. That’s the idea behind our name.",
   },
   {
-    num: "02",
-    title: "Respect by default",
-    body: "No ads or trackers in our apps, and no accounts you didn't ask for. Their data lives on your device, and we architecturally cannot see it. Our game has ads, and says so before you install it.",
+    title: "Put privacy first",
+    body: "Vento and Intermittent keep your records on your device. Both work offline, without an account, ads or trackers.",
   },
   {
-    num: "03",
-    title: "Small is a feature",
-    body: "We're called zerokb for a reason. Fast, quiet, offline-capable software with nothing you don't need — bloat is a broken promise.",
+    title: "Be upfront about money",
+    body: "Our puzzle game, Lantern Night, is free to play. It shows ads and offers optional purchases. You can finish every level without paying.",
   },
   {
-    num: "04",
-    title: "Care in the details",
-    body: "The empty states, the edge cases, the reply to every single review. Craft is what love looks like at 60fps.",
+    title: "Listen to the people using it",
+    body: "We read and reply to every review. A confusing button or a missing setting might sound small, but those are exactly the things we want to hear about.",
   },
 ];
 ---
 
-<section class="principles" id="ethos">
+<section id="ethos" aria-labelledby="studio-title">
   <div class="container">
-    <p class="eyebrow" data-reveal>How we build</p>
-    <ol class="principles-list">
-      {
-        principles.map((p) => (
-          <li class="principle" data-reveal>
-            <span class="principle-num">{p.num}</span>
-            <h3 class="principle-title">{p.title}</h3>
-            <p class="principle-body">{p.body}</p>
-          </li>
-        ))
-      }
-    </ol>
+    <div class="intro">
+      <h2 id="studio-title">The studio</h2>
+      <p>We’re based in Bengaluru, India. We build the kind of software we want on our own phones.</p>
+      <p>Sometimes that’s a quick way to check a budget. Sometimes it’s a quiet puzzle on the way home.</p>
+    </div>
+    <div class="principles">
+      {principles.map(({ title, body }, index) => (
+        <details>
+          <summary>
+            <span class="mono" aria-hidden="true">0{index + 1}</span>
+            {title}
+            <span class="cross" aria-hidden="true"></span>
+          </summary>
+          <p>{body}</p>
+        </details>
+      ))}
+    </div>
   </div>
 </section>
 
 <style>
-  .principles {
-    padding: var(--section-pad) 0;
-    border-top: 1px solid var(--line);
+  section {
+    background: #efeee9;
+    padding-block: var(--section-space);
   }
 
-  .principles .eyebrow {
-    margin-bottom: clamp(2.5rem, 6vh, 4rem);
-  }
-
-  .principles-list {
-    list-style: none;
+  .container {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(2.5rem, 5vw, 5rem) clamp(2rem, 5vw, 6rem);
+    grid-template-columns: 39fr 52fr;
+    gap: 9%;
   }
 
-  .principle {
-    border-top: 1px solid var(--line);
-    padding-top: 1.5rem;
+  .intro p {
+    color: var(--muted);
+    font-size: clamp(1.08rem, 1.52vw, 1.45rem);
+    line-height: 1.5;
+    letter-spacing: -.032em;
+    margin-top: 1em;
+    max-width: 35ch;
   }
 
-  .principle-num {
-    font-size: 0.8rem;
-    letter-spacing: 0.25em;
-    color: var(--ink-faint);
+  h2 { margin-bottom: 1.75rem; }
+  .principles { border-top: 1px solid #cfcec8; }
+  details { border-bottom: 1px solid #cfcec8; }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+    padding-block: clamp(1.25rem, 2.15vw, 2rem);
+    display: grid;
+    grid-template-columns: 2em 1fr auto;
+    align-items: center;
+    gap: .5em;
+    font-size: clamp(1.15rem, 1.7vw, 1.6rem);
+    font-weight: 570;
+    letter-spacing: -.04em;
+    line-height: 1.2;
   }
 
-  .principle-title {
-    margin-top: 1rem;
-    font-size: clamp(1.6rem, 2.6vw, 2.4rem);
-    font-weight: 400;
-    letter-spacing: -0.02em;
+  summary::-webkit-details-marker { display: none; }
+  .mono { color: var(--muted); }
+  .cross {
+    position: relative;
+    width: .85em;
+    height: .85em;
+    display: grid;
+    place-items: center;
+    transition: transform .25s var(--ease);
   }
 
-  .principle-body {
-    margin-top: 0.9rem;
-    font-weight: 300;
-    line-height: 1.7;
-    color: var(--ink-dim);
-    max-width: 30rem;
+  .cross::before, .cross::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: currentColor;
+  }
+
+  .cross::after { transform: rotate(90deg); }
+  details[open] .cross, summary:hover .cross { color: var(--accent); }
+  details[open] .cross { transform: rotate(135deg); }
+  details p {
+    padding: 0 1.5rem 1.8rem clamp(2.875rem, 4.25vw, 4rem);
+    font-size: 1.05rem;
+    color: var(--muted);
+    line-height: 1.6;
   }
 
   @media (max-width: 760px) {
-    .principles-list {
-      grid-template-columns: 1fr;
-    }
+    .container { grid-template-columns: 1fr; gap: 2.6rem; }
+    .intro p { max-width: none; }
+    summary { grid-template-columns: 1.4em 1fr auto; }
+    details p { padding-left: 2.2rem; padding-right: 0; }
   }
 </style>
