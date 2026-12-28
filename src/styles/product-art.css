@@ -1,4 +1,4 @@
-/* The same three colour fields appear behind the devices in the catalogue and on their pages. */
+/* The same colour fields appear behind the devices in the catalogue and on their pages. */
 .vento {
   view-transition-name: vento;
   background: linear-gradient(145deg, #d4dbff, #aebcff);
@@ -7,6 +7,11 @@
 .intermittent {
   view-transition-name: intermittent;
   background: linear-gradient(145deg, #ffe0c9, #ffb8a1);
+}
+
+.hana {
+  view-transition-name: hana;
+  background: linear-gradient(145deg, #ffd3ea, #fa8acb);
 }
 
 .lantern-night {
@@ -32,6 +37,7 @@
 
   ::view-transition-group(vento),
   ::view-transition-group(intermittent),
+  ::view-transition-group(hana),
   ::view-transition-group(lantern-night) {
     animation-duration: .35s;
     animation-timing-function: var(--ease);

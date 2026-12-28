@@ -3,10 +3,11 @@ import type { Product } from "../data/products";
 
 interface Props {
   product: Product;
+  /** Another of its screens than the first. */
+  screen?: Product["screen"];
   preview?: boolean;
 }
-const { product, preview = false } = Astro.props;
-const { screen } = product;
+const { product, screen = product.screen, preview = false } = Astro.props;
 ---
 
 <div class:list={["device", { "thin-edge": product.id === "vento" }]}>

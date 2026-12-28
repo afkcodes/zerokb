@@ -8,6 +8,8 @@ export interface Product {
   screen: { img: string; alt: string; height: number };
   features: { title: string; body: string }[];
   stats: { value: string; label: string }[];
+  /** Said in place of a store's button until it is out. */
+  soon?: string;
   links: { label: string; href: string }[];
 }
 
@@ -119,7 +121,27 @@ export const lanternNight: Product = {
     { value: "Free", label: "With ads" },
     { value: "Daily", label: "New puzzle" },
   ],
+  soon: "Coming soon to Google Play",
   links: [{ label: "Privacy policy", href: "/lantern-night/privacy/" }],
 };
 
-export const products = [...apps, lanternNight];
+/** Has a page of its own, so what is said there is not said here. */
+export const hana: Product = {
+  id: "hana",
+  name: "Hana",
+  type: "Apps",
+  category: "Shared expenses",
+  tagline: "The month you share, in one box.",
+  description: "Hana adds up what your family spends, works out who owes whom after a trip, and keeps your own money beside it. It’s locked on your phone, and there’s no account to make.",
+  screen: {
+    img: "/hana/family.webp",
+    alt: "A family’s December in Hana: a box filled with coloured blocks, each as large as what it cost",
+    height: 1600,
+  },
+  features: [],
+  stats: [],
+  soon: "Coming soon to Google Play",
+  links: [{ label: "What stays private", href: "#private" }],
+};
+
+export const products = [...apps, hana, lanternNight];

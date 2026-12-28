@@ -8,7 +8,6 @@ interface Props {
   product: Product;
 }
 const { product } = Astro.props;
-const game = product.type === "Games";
 ---
 
 <div class="container detail">
@@ -19,32 +18,32 @@ const game = product.type === "Games";
       <h1>{product.name}</h1>
       <p class="tagline">{product.tagline}</p>
       <p class="description">{product.description}</p>
-      {game && <p class="release">Coming soon to Google Play</p>}
+      {product.soon && <p class="release">{product.soon}</p>}
       <div class="links">
         {product.links.map(({ href, label }) => (
           <a href={href} class={label.includes("Store") || label.includes("Play") ? "pill" : "text-link"}>
-            {label} <Arrow size={18} />
+            {label} <Arrow to={href.startsWith("#") ? "down" : "out"} size={18} />
           </a>
         ))}
       </div>
     </div>
     <div class:list={["art", product.id]}>
-      <div class="phone"><Phone {product} /></div>
+      <slot name="art"><div class="phone"><Phone {product} /></div></slot>
     </div>
   </section>
-  <dl>
+  {product.stats.length > 0 && <dl>
     {product.stats.map(({ value, label }) => (
       <div><dt>{label}</dt><dd>{value}</dd></div>
     ))}
-  </dl>
-  <section class="features" aria-label="Features">
+  </dl>}
+  {product.features.length > 0 && <section class="features" aria-label="Features">
     {product.features.map((feature) => (
       <div>
         <h2>{feature.title}</h2>
         <p>{feature.body}</p>
       </div>
     ))}
-  </section>
+  </section>}
 </div>
 
 <style>

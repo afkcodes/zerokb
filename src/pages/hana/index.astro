@@ -1,0 +1,231 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import AppShowcase from "../../components/AppShowcase.astro";
+import HanaBox from "../../components/HanaBox.astro";
+import Phone from "../../components/Phone.astro";
+import WhoPays from "../../components/WhoPays.astro";
+import { hana } from "../../data/products";
+
+const screen = (img: string, alt: string) => ({ img: `/hana/${img}.webp`, alt, height: 1600 });
+
+const family = [
+  {
+    title: "For whom, even without a phone",
+    body: "A child, a pet or the car has a place of its own, so you can see what each one costs.",
+  },
+  {
+    title: "Pocket money that adds up",
+    body: "What Kabir doesn’t spend this month is still there the next. You can set a limit for one of you too.",
+  },
+  {
+    title: "What changed, and why",
+    body: "Hana compares the month with the one before and names the payment that made the difference.",
+  },
+  {
+    title: "A present stays a secret",
+    body: "Record it as a present, and nobody else in the family sees it until the day you choose.",
+  },
+];
+
+const sees = [
+  { who: "Your phone", what: "Everything, in one locked file. Only your phone has the key." },
+  { who: "The people in a group", what: "What is recorded in that group, and by whom. They don’t see your own money, your accounts or your other groups." },
+  { who: "Our server", what: "Sealed changes that it can’t open, the internet address they came from, when they came and roughly how large they were. It deletes them after thirty days at the latest." },
+  { who: "Us", what: "Nothing you record. There are no ads in Hana, and nothing in it counts what you do." },
+];
+
+const facts = [
+  { title: "Price", body: "Splitting bills, one family and a simple record of your own are free. Hana Premium adds budgets you share, trip budgets, pocket money and more. We’ll give the prices when it comes out." },
+  { title: "Phones", body: "Android. There’s no iPhone version yet." },
+  { title: "Languages", body: "English, Hindi, German, French and Spanish, and 160 currencies." },
+  { title: "Without internet", body: "You can record and look things up with no signal. Phones beside each other share over Wi-Fi or Bluetooth." },
+  { title: "If you lose your phone", body: "A backup brings everything back. It opens with twelve words that only you have, so keep them safe. We can’t open it for you." },
+];
+---
+
+<Layout
+  title="Hana — shared expenses for families and trips, by zerokb"
+  image="/hana/card.jpg"
+  description="See what your family spends in one box, settle a trip in a few payments, and keep your own money private. Coming soon to Google Play."
+>
+  <AppShowcase product={hana}>
+    <div slot="art" class="surface"><HanaBox kind="ask" /></div>
+  </AppShowcase>
+
+  <section class="family container" aria-labelledby="family-title">
+    <div class="field lime">
+      <div class="phone"><Phone product={hana} screen={screen("kabir", "What was spent for Kabir in December, with a limit and his pocket money")} /></div>
+      <div class="phone"><Phone product={hana} screen={screen("changed", "December against November: Amma’s check-up made the difference")} /></div>
+    </div>
+    <div class="words">
+      <h2 id="family-title">At home, it’s one month</h2>
+      <p class="lead">Everyone pays from their own account, and Hana adds it up. Nobody owes anybody.</p>
+      <dl>
+        {family.map(({ title, body }) => (
+          <div><dt>{title}</dt><dd>{body}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="trip" aria-labelledby="trip-title">
+    <div class="container">
+      <div class="words">
+        <h2 id="trip-title">After a trip, three payments and it’s settled</h2>
+        <p class="lead">Four friends spent ₹28,450 in Coorg, and three of them paid. Each paying the others back would take six payments. Hana finds the three that do the same.</p>
+        <p class="lead">It writes down who paid whom. It moves no money itself.</p>
+      </div>
+      <WhoPays />
+    </div>
+  </section>
+
+  <section class="own container" aria-labelledby="own-title">
+    <div class="words">
+      <h2 id="own-title">Your own month, beside it</h2>
+      <p class="lead">Your part of a shared bill counts in your own month by itself. The people you share with never see the rest.</p>
+      <p class="lead">Set budgets, get reminded of bills, save for something, read a receipt with the camera or bring in a bank statement.</p>
+    </div>
+    <div class="field blue">
+      <div class="phone"><Phone product={hana} screen={screen("month", "Somebody’s own December as a box, with ₹11,893 left to spend")} /></div>
+      <div class="phone"><Phone product={hana} screen={screen("plan", "Bills to pay until the end of January, and four budgets filling up")} /></div>
+    </div>
+  </section>
+
+  <section class="private" id="private" aria-labelledby="private-title">
+    <div class="container">
+      <div class="words">
+        <h2 id="private-title">Our server can’t read any of it</h2>
+        <p class="lead">Before anything you share leaves your phone, Hana seals it for the people you share it with. Try the same month both ways.</p>
+      </div>
+      <div class="sealing"><HanaBox kind="seal" /></div>
+      <dl>
+        {sees.map(({ who, what }) => (
+          <div><dt>{who}</dt><dd>{what}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="facts container" aria-labelledby="facts-title">
+    <h2 id="facts-title">Good to know</h2>
+    <dl>
+      {facts.map(({ title, body }) => (
+        <div><dt>{title}</dt><dd>{body}</dd></div>
+      ))}
+      <div>
+        <dt>Help</dt>
+        <dd><a href="mailto:support@zerokb.co">support@zerokb.co</a></dd>
+      </div>
+    </dl>
+    <p class="credit">
+      Signs in Hana: <a href="https://www.figma.com/community/file/1166831539721848736">Solar</a> by 480 Design
+      (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, made into one colour) and{" "}
+      <a href="https://phosphoricons.com">Phosphor</a>.
+    </p>
+  </section>
+</Layout>
+
+<style>
+  .surface {
+    width: min(100% - clamp(1.5rem, 4vw, 4rem), 31rem);
+    margin-block: -1rem;
+    padding: 1.35rem 1.25rem 1.25rem;
+    background: #121018;
+    border-radius: 2.4rem;
+    box-shadow: 0 30px 65px -18px #5c0f3a73, 0 6px 18px -6px #5c0f3a40;
+  }
+
+  .lead {
+    color: var(--muted);
+    font-size: clamp(1.08rem, 1.45vw, 1.35rem);
+    line-height: 1.5;
+    letter-spacing: -.028em;
+    margin-top: 1.25rem;
+    max-width: 34ch;
+  }
+
+  .family, .own {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6%;
+    align-items: center;
+    padding-bottom: var(--section-space);
+  }
+
+  .own { grid-template-columns: .8fr 1.2fr; padding-top: var(--section-space); }
+
+  .field {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: 6%;
+    height: clamp(34rem, 47vw, 43rem);
+    padding: 3.25rem 8% 0;
+    border-radius: 2rem;
+    overflow: hidden;
+  }
+
+  .field .phone { width: min(46%, 17rem); }
+  .field .phone:last-child { margin-top: 5.5rem; }
+  .lime { background: linear-gradient(145deg, #e9fbbd, #c0ec5e); }
+  .blue { background: linear-gradient(145deg, #cfdcff, #83a4ff); }
+
+  .family dl { margin-top: 2.25rem; }
+  .family dl > div { padding-block: 1.1rem; border-top: 1px solid var(--line); }
+  dt { font-weight: 620; letter-spacing: -.03em; font-size: 1.1rem; }
+  dd { color: var(--muted); margin-top: .25rem; line-height: 1.55; max-width: 46ch; }
+
+  .trip { background: #d3b2ff; color: #1e1830; padding-block: var(--section-space); }
+  .trip .lead { color: #43365f; }
+  .trip .container {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 29rem);
+    gap: 8%;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .trip h2 { max-width: 13ch; font-size: clamp(2.4rem, 4.6vw, 4.5rem); }
+
+  .private { background: #121018; color: #f5f2fb; padding-block: var(--section-space); scroll-margin-top: 0; }
+  .private .lead, .private dd { color: #b1a9c4; }
+  .private .container {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 31rem);
+    column-gap: 8%;
+    align-items: start;
+  }
+  .private h2 { max-width: 12ch; font-size: clamp(2.4rem, 4.2vw, 4rem); }
+  .sealing { --box-height: 400px; grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 2rem; }
+  .private dl { margin-top: 2.5rem; }
+  .private dl > div { padding-block: 1.05rem; border-top: 1px solid #322c41; }
+
+  .facts { padding-block: var(--section-space); }
+  .facts dl { margin-top: 2.5rem; }
+  .facts dl > div {
+    display: grid;
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    gap: .35rem 2rem;
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+  .facts dt { font-size: 1rem; }
+  .facts dd { margin-top: 0; max-width: 38rem; }
+  .facts a { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+  .credit { margin-top: 2rem; color: var(--muted); font-size: .85rem; }
+
+  @media (max-width: 900px) {
+    .family, .own, .trip .container, .private .container { grid-template-columns: minmax(0, 1fr); gap: 2.75rem; }
+    .own .field { order: -1; }
+    .lead { max-width: 40ch; }
+    .field { height: clamp(25rem, 105vw, 40rem); padding: 2rem 6% 0; border-radius: 1.4rem; }
+    .field .phone { width: min(48%, 17rem); }
+    .field .phone:last-child { margin-top: 3rem; }
+    .sealing { --box-height: 330px; grid-column: 1; grid-row: auto; position: static; }
+    .private dl { margin-top: 0; }
+  }
+
+  @media (max-width: 700px) {
+    .surface { margin-block: -1.1rem; width: calc(100% - 1.5rem); padding: 1.1rem 1rem 1rem; border-radius: 2rem; }
+    .facts dl > div { grid-template-columns: 1fr; }
+  }
+</style>

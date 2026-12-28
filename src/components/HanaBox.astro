@@ -1,0 +1,207 @@
+---
+import "../styles/hana-box.css";
+import { LIMIT, people, rupees, spent } from "../data/hana";
+import { blocks } from "../lib/hana-box";
+
+interface Props {
+  /** "ask" puts three questions to a month; "seal" shows it as our server has it. */
+  kind: "ask" | "seal";
+}
+const { kind } = Astro.props;
+
+const views = {
+  ask: [
+    { view: "what", label: "What for", said: "What stays empty is left to spend." },
+    { view: "who", label: "Who paid", said: "Only who paid. Nobody owes anybody." },
+    { view: "whom", label: "For whom", said: "A child, a pet or a car needs no phone for this." },
+  ],
+  seal: [
+    { view: "what", label: "On your phone", said: "Names, amounts and who paid." },
+    { view: "server", label: "On our server", said: "Sealed changes, with no names and no amounts." },
+  ],
+}[kind];
+
+const left = LIMIT - spent;
+// The size it is drawn at until the page knows its own.
+const [width, height] = [440, 310];
+---
+
+<hana-box class="hana-app" data-kind={kind} aria-label="An example month in Hana" role="group">
+  {kind === "ask" && (
+    <div class="figure">
+      <p>Left to spend</p>
+      <strong>{rupees(left)}</strong>
+      <p><b>{rupees(Math.floor(left / 5))} a day</b> for 5 days, of {rupees(LIMIT)}</p>
+      <ul class="faces" aria-label="In this family">
+        {Object.entries(people).map(([name, { colour }]) => (
+          <li style={`background:${colour}`} aria-label={name}><span aria-hidden="true">{name[0]}</span></li>
+        ))}
+      </ul>
+    </div>
+  )}
+  <div class="seg" style={`--many:${views.length}`}>
+    {views.map(({ view, label, said }, at) => (
+      <button type="button" data-view={view} data-said={said} aria-pressed={at === 0 ? "true" : "false"}>{label}</button>
+    ))}
+  </div>
+  <p class="said" aria-live="polite">{views[0].said}</p>
+  <div class="box">
+    <div class="tiles" aria-hidden="true"></div>
+    <div class="blocks" set:html={blocks("what", width, height)} />
+  </div>
+</hana-box>
+
+<script>
+  import { payments, type Payment, type Question } from "../data/hana";
+  import { blocks, layOut, opened, place, sealed, sign, type Tile, type View } from "../lib/hana-box";
+
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const FLIGHT = 640;
+
+  class HanaBox extends HTMLElement {
+    private box = this.querySelector<HTMLElement>(".box")!;
+    private tiles = this.querySelector<HTMLElement>(".tiles")!;
+    private blocks = this.querySelector<HTMLElement>(".blocks")!;
+    private said = this.querySelector<HTMLElement>(".said")!;
+    private tabs = [...this.querySelectorAll<HTMLButtonElement>(".seg button")];
+    private each = new Map<Payment, HTMLElement>();
+    private view: View = "what";
+    private width = 0;
+    private landing = 0;
+    private flying = false;
+    private tour: number[] = [];
+
+    connectedCallback() {
+      for (const payment of payments) {
+        const tile = document.createElement("i");
+        tile.innerHTML = sign("lock", 22);
+        this.tiles.append(tile);
+        this.each.set(payment, tile);
+      }
+      this.tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          this.stopTour();
+          this.show(tab.dataset.view as View);
+        });
+      });
+      this.blocks.addEventListener("click", (event) => {
+        const block = (event.target as Element).closest<HTMLElement>(".block");
+        if (!block) return;
+        this.stopTour();
+        this.open(block);
+      });
+      new ResizeObserver(() => {
+        if (this.box.clientWidth === this.width) return;
+        this.width = this.box.clientWidth;
+        this.settle();
+      }).observe(this.box);
+      this.startTour();
+    }
+
+    /** Shows by itself, once, what pressing does. The first touch ends it. */
+    private startTour() {
+      if (calm.matches) return;
+      const steps = this.tabs.map((tab) => tab.dataset.view as View);
+      const order = this.dataset.kind === "ask" ? [...steps.slice(1), steps[0]] : steps.slice(1);
+      const watch = new IntersectionObserver(
+        ([seen]) => {
+          if (!seen.isIntersecting) return;
+          watch.disconnect();
+          this.tour = order.map((view, at) => window.setTimeout(() => this.show(view), 1500 + at * 2600));
+        },
+        { threshold: 0.7 },
+      );
+      watch.observe(this.box);
+      for (const touch of ["pointerdown", "focusin"]) {
+        this.addEventListener(touch, () => {
+          watch.disconnect();
+          this.stopTour();
+        });
+      }
+    }
+
+    private stopTour() {
+      this.tour.forEach(clearTimeout);
+      this.tour = [];
+    }
+
+    private lay(view: View) {
+      const { clientWidth: w, clientHeight: h } = this.box;
+      return view === "server" ? sealed(w, h) : layOut(view, w, h).tiles;
+    }
+
+    private put(tiles: Map<Payment, Tile>, inset = 0) {
+      for (const [payment, { rect, colour }] of tiles) {
+        const { x, y, w, h } = rect;
+        const tile = this.each.get(payment)!;
+        tile.style.cssText = `${place({ x: x + inset, y: y + inset, w: Math.max(2, w - inset * 2), h: Math.max(2, h - inset * 2) })};background:${colour}`;
+      }
+    }
+
+    /** As it is at rest, with nothing on its way. */
+    private settle() {
+      clearTimeout(this.landing);
+      this.flying = false;
+      this.box.classList.remove("flying");
+      this.box.classList.toggle("sealed", this.view === "server");
+      this.box.querySelector(".open")?.remove();
+      this.blocks.inert = this.view === "server";
+      const { clientWidth: w, clientHeight: h } = this.box;
+      this.blocks.innerHTML = this.view === "server" ? "" : blocks(this.view, w, h);
+      this.put(this.lay(this.view));
+    }
+
+    /** The same payments, each going to where the other question puts it. */
+    private show(view: View) {
+      if (view === this.view) return;
+      const before = this.view;
+      this.view = view;
+      this.tabs.forEach((tab, at) => {
+        const now = tab.dataset.view === view;
+        tab.setAttribute("aria-pressed", String(now));
+        if (!now) return;
+        tab.parentElement!.style.setProperty("--at", String(at));
+        this.said.textContent = tab.dataset.said!;
+      });
+      if (calm.matches) return this.settle();
+      this.box.querySelector(".open")?.remove();
+      if (!this.flying) this.put(this.lay(before));
+      this.flying = true;
+      // Where they are now has to be drawn before they leave it.
+      void this.box.offsetWidth;
+      this.box.classList.add("flying");
+      this.box.classList.toggle("sealed", view === "server");
+      this.put(this.lay(view), view === "server" ? 0 : 1.5);
+      clearTimeout(this.landing);
+      this.landing = window.setTimeout(() => this.settle(), FLIGHT);
+    }
+
+    /** A block grows over the box, and says what is in it. */
+    private open(block: HTMLElement) {
+      const view = this.view as Question;
+      const { groups } = layOut(view, this.box.clientWidth, this.box.clientHeight);
+      const page = document.createElement("div");
+      page.className = "open";
+      page.innerHTML = opened(groups[Number(block.dataset.at)], view);
+      page.style.cssText = block.style.cssText;
+      this.box.append(page);
+      const from = page.style.cssText;
+      void page.offsetWidth;
+      page.classList.add("wide");
+      const close = () => {
+        this.blocks.inert = false;
+        page.classList.remove("wide");
+        page.style.cssText = from;
+        window.setTimeout(() => page.remove(), calm.matches ? 0 : 380);
+        this.blocks.querySelector<HTMLElement>(`[data-at="${block.dataset.at}"]`)?.focus({ preventScroll: true });
+      };
+      this.blocks.inert = true;
+      const back = page.querySelector<HTMLButtonElement>(".back")!;
+      back.focus({ preventScroll: true });
+      back.addEventListener("click", close);
+      page.addEventListener("keydown", (event) => event.key === "Escape" && close());
+    }
+  }
+
+  customElements.define("hana-box", HanaBox);
+</script>

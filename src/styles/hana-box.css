@@ -1,0 +1,249 @@
+/* Hana's own look, for the box on its page: its face, its ink and its curves. */
+@font-face {
+  font-family: "Figtree";
+  src: url("../assets/figtree.ttf") format("truetype");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+.hana-app {
+  --page: #121018;
+  --well: #241f30;
+  --words: #f5f2fb;
+  --quiet: #b1a9c4;
+  --on-colour: #1e1830;
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: "Figtree", "Inter Variable", sans-serif;
+  letter-spacing: -.01em;
+  color: var(--words);
+}
+
+.hana-app .figure { position: relative; }
+.hana-app .figure p { color: var(--quiet); font-size: .95rem; }
+.hana-app .figure p b { color: var(--words); font-weight: 600; }
+.hana-app .figure strong {
+  display: block;
+  font-size: clamp(2.6rem, 13cqw, 3.6rem);
+  font-weight: 650;
+  line-height: 1.06;
+  letter-spacing: -.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.hana-app .faces {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  list-style: none;
+}
+
+.hana-app .faces li {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  margin-left: -.55rem;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2.5px var(--page);
+  color: var(--on-colour);
+  font-size: .8rem;
+  font-weight: 650;
+}
+
+.hana-app .seg {
+  --at: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--many), 1fr);
+  margin-top: 1.1rem;
+  padding: 4px;
+  border-radius: 18px;
+  background: var(--well);
+}
+
+.hana-app .seg::before {
+  content: "";
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: calc((100% - 8px) / var(--many));
+  border-radius: 14px;
+  background: var(--page);
+  transform: translateX(calc(var(--at) * 100%));
+  transition: transform .45s var(--ease);
+}
+
+.hana-app .seg button {
+  position: relative;
+  min-height: 2.75rem;
+  border-radius: 14px;
+  color: var(--quiet);
+  font-size: .97rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  transition: color .25s;
+}
+
+.hana-app .seg button:hover, .hana-app .seg button[aria-pressed="true"] { color: var(--words); }
+.hana-app:not(:defined) .seg { pointer-events: none; }
+
+.hana-app .said {
+  margin: .75rem 0;
+  color: var(--quiet);
+  font-size: .95rem;
+}
+
+.hana-app .box {
+  position: relative;
+  height: var(--box-height, 310px);
+  overflow: hidden;
+  border-radius: 30px;
+  background: var(--well);
+}
+
+.hana-app .tiles i {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  color: #8f88a4;
+  border-radius: 8px;
+  /* They stay until the blocks over them are there again. */
+  transition: opacity 0s .16s;
+}
+
+.hana-app .blocks { transition: opacity .16s; }
+
+.hana-app .tiles svg { opacity: 0; }
+.hana-app .flying .tiles i, .hana-app .sealed .tiles i { opacity: 1; }
+.hana-app .flying .tiles i {
+  transition: .62s cubic-bezier(.5, .05, .15, 1);
+  transition-property: left, top, width, height, border-radius, background-color;
+  /* The colour changes over quickly on the way, and does not pass through mud for long. */
+  transition-duration: .62s, .62s, .62s, .62s, .62s, .2s;
+  transition-delay: 0s, 0s, 0s, 0s, 0s, .2s;
+}
+.hana-app .flying .blocks { opacity: 0; }
+.hana-app .sealed .tiles i { border-radius: 14px; }
+.hana-app .sealed .tiles svg { opacity: 1; transition: opacity .3s .35s; }
+
+.hana-app .block, .hana-app .open {
+  position: absolute;
+  overflow: hidden;
+  color: var(--on-colour);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.hana-app .block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 12px 8px 10px 13px;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  transition: transform .2s var(--ease), filter .2s;
+}
+
+.hana-app .block:hover { filter: brightness(1.07); }
+.hana-app .block:active { transform: scale(.97); }
+.hana-app .block:focus-visible, .hana-app .back:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+.hana-app .block b { font-size: 1.06rem; font-weight: 650; letter-spacing: -.03em; }
+.hana-app .block > * { animation: hana-said .22s ease-out; }
+
+.hana-app .large { padding: 15px 14px 14px 16px; font-size: 1rem; }
+.hana-app .large b { font-size: 1.5rem; }
+.hana-app .large svg { margin-top: auto; }
+.hana-app .low { flex-direction: row; align-items: center; justify-content: space-between; }
+.hana-app .narrow { justify-content: space-between; padding: 8px 3px 6px 10px; }
+.hana-app .narrow b, .hana-app .line b { font-size: .875rem; }
+.hana-app .line { flex-direction: row; align-items: center; justify-content: center; gap: 6px; padding: 0; }
+.hana-app .least { align-items: center; justify-content: center; padding: 0; font-size: 1rem; }
+
+.hana-app .open {
+  z-index: 1;
+  padding: 14px 18px;
+  transition: .38s var(--ease);
+  transition-property: left, top, width, height, border-radius;
+}
+
+.hana-app .open.wide {
+  left: 7px !important;
+  top: 7px !important;
+  width: calc(100% - 14px) !important;
+  height: calc(100% - 14px) !important;
+  border-radius: 23px !important;
+}
+
+.hana-app .open > * { opacity: 0; transition: opacity .12s; }
+.hana-app .open.wide > * { opacity: 1; transition: opacity .25s .16s; }
+
+.hana-app .open p {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-left: 2.25rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hana-app .open p b { font-size: 1.45rem; font-weight: 650; letter-spacing: -.03em; }
+.hana-app .back {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.hana-app .open ul {
+  margin-top: .45rem;
+  max-height: calc(100% - 2.4rem);
+  overflow-y: auto;
+  list-style: none;
+  white-space: nowrap;
+}
+
+.hana-app .open li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 2.05rem;
+  border-top: 1px solid #1e18302b;
+  font-size: .95rem;
+  font-weight: 600;
+}
+
+.hana-app .open li span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.hana-app .open li b { margin-left: .6rem; font-weight: 650; }
+.hana-app .open small { margin-left: .6rem; font-size: .82rem; font-weight: 500; opacity: .82; }
+
+@keyframes hana-said {
+  from { opacity: 0; }
+}
+
+/* Its longest line takes two here, and the box is not to move for it. */
+@media (max-width: 440px) {
+  .hana-app[data-kind="ask"] .said { min-height: 3em; }
+}
+
+/* Little room: what a block opened into says it smaller. */
+@container (max-width: 290px) {
+  .hana-app .open { padding-inline: 12px; }
+  .hana-app .open p { margin-left: 1.9rem; font-size: .95rem; }
+  .hana-app .open p b { font-size: 1.15rem; }
+  .hana-app .back { left: 2px; }
+}
+
+/* The narrowest phones: the figure needs the room. */
+@container (max-width: 250px) {
+  .hana-app .faces { display: none; }
+}

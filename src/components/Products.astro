@@ -24,7 +24,7 @@ import { products } from "../data/products";
             {product.type === "Games" && (
               <div class="game-info">
                 <p>{product.description}</p>
-                <strong>Coming soon to Google Play</strong>
+                <strong>{product.soon}</strong>
               </div>
             )}
           </div>
@@ -151,12 +151,12 @@ import { products } from "../data/products";
   .game-info { display: none; }
 
   @media (min-width: 701px) {
-    [data-filter="Apps"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    [data-filter="Apps"] .product { aspect-ratio: 1.33; padding: 5.2cqw; border-radius: 4cqw; }
-    [data-filter="Apps"] h3 { font-size: 5.9cqw; }
-    [data-filter="Apps"] p { font-size: max(.82rem, 2.65cqw); margin-top: .75cqw; }
-    [data-filter="Apps"] .open { width: 7.1cqw; }
-    [data-filter="Apps"] .preview { width: 46%; left: 27%; top: 29%; }
+    [data-filter="All"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    [data-filter="All"] .product { aspect-ratio: 1.33; padding: 5.2cqw; border-radius: 4cqw; }
+    [data-filter="All"] h3 { font-size: 5.9cqw; }
+    [data-filter="All"] p { font-size: max(.82rem, 2.65cqw); margin-top: .75cqw; }
+    [data-filter="All"] .open { width: 7.1cqw; }
+    [data-filter="All"] .preview { width: 46%; left: 27%; top: 29%; }
 
     [data-filter="Games"] { grid-template-columns: 1fr; }
     [data-filter="Games"] .product {
