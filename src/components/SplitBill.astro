@@ -1,0 +1,172 @@
+---
+import { rupees } from "../data/hana";
+
+// The app's own sheet for splitting a bill, with its bill of ₹800 between four.
+const people = [
+  { name: "You", colour: "#1e1830" },
+  { name: "Priya", colour: "#c0ec5e" },
+  { name: "Ravi", colour: "#ff8730" },
+  { name: "Sam", colour: "#65f0fd" },
+];
+const BILL = 800;
+const each = BILL / people.length;
+---
+
+<split-bill class="hana-app" data-bill={BILL} role="group" aria-label="An example of splitting a bill of ₹800">
+  <div class="bar">
+    {people.map(({ name, colour }, at) => (<>
+      <div class:list={["part", { me: at === 0 }]} style={`background:${colour};flex-grow:${each}`}>
+        <span>{name}</span><b>{rupees(each)}</b>
+      </div>
+      {at < people.length - 1 && (
+        <button type="button" role="slider" aria-label={`Between ${name} and ${people[at + 1].name}`}
+          aria-orientation="horizontal" aria-valuemin="40" aria-valuemax={each * 2 - 40} aria-valuenow={each}
+          aria-valuetext={`${name} ${rupees(each)}, ${people[at + 1].name} ${rupees(each)}`}><i></i></button>
+      )}
+    </>))}
+  </div>
+  <p><span>Drag a line between two people.</span> <button type="button" class="even" disabled>Evenly again</button></p>
+</split-bill>
+
+<script>
+  import { rupees } from "../data/hana";
+
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const STEP = 10;
+  const LEAST = 40;
+
+  class SplitBill extends HTMLElement {
+    private bar = this.querySelector<HTMLElement>(".bar")!;
+    private parts = [...this.querySelectorAll<HTMLElement>(".part")];
+    private lines = [...this.querySelectorAll<HTMLButtonElement>("[role=slider]")];
+    private even = this.querySelector<HTMLButtonElement>(".even")!;
+    private bill = Number(this.dataset.bill);
+    private shares = this.parts.map(() => this.bill / this.parts.length);
+
+    connectedCallback() {
+      this.lines.forEach((line, at) => {
+        line.addEventListener("pointerdown", (event) => {
+          line.setPointerCapture(event.pointerId);
+          this.dataset.touched = "";
+          const from = event.clientX;
+          const had = this.shares[at];
+          const each = this.bill / (this.bar.clientWidth - this.lines.length * line.offsetWidth);
+          const move = (now: PointerEvent) => this.give(at, had + (now.clientX - from) * each);
+          const stop = () => {
+            line.removeEventListener("pointermove", move);
+            line.removeEventListener("pointerup", stop);
+            line.removeEventListener("pointercancel", stop);
+          };
+          line.addEventListener("pointermove", move);
+          line.addEventListener("pointerup", stop);
+          line.addEventListener("pointercancel", stop);
+        });
+        line.addEventListener("keydown", (event) => {
+          const by = { ArrowLeft: -STEP, ArrowDown: -STEP, ArrowRight: STEP, ArrowUp: STEP, PageDown: -50, PageUp: 50, Home: -this.bill, End: this.bill }[event.key];
+          if (!by) return;
+          event.preventDefault();
+          this.dataset.touched = "";
+          this.give(at, this.shares[at] + by);
+        });
+      });
+      this.even.addEventListener("click", () => {
+        this.glide(this.parts.map(() => this.bill / this.parts.length));
+        this.lines[0].focus({ preventScroll: true });
+      });
+      if (calm.matches) return;
+      // Once, as it comes into sight, one line moves, to show that it can.
+      const watch = new IntersectionObserver(([seen]) => {
+        if (!seen.isIntersecting) return;
+        watch.disconnect();
+        window.setTimeout(() => "touched" in this.dataset || this.glide([260, 140, 200, 200]), 700);
+      }, { threshold: 1 });
+      watch.observe(this.bar);
+    }
+
+    /** What is on one side of a line, and the rest of the two on the other. */
+    private give(at: number, amount: number) {
+      const two = this.shares[at] + this.shares[at + 1];
+      this.shares[at] = Math.min(two - LEAST, Math.max(LEAST, Math.round(amount / STEP) * STEP));
+      this.shares[at + 1] = two - this.shares[at];
+      this.draw();
+    }
+
+    private glide(to: number[]) {
+      const from = [...this.shares];
+      const began = performance.now();
+      const step = (now: number) => {
+        const t = calm.matches ? 1 : Math.min(1, Math.max(0, (now - began) / 650));
+        const eased = t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
+        this.shares = from.map((one, at) => one + (to[at] - one) * eased);
+        this.draw();
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+
+    private draw() {
+      this.parts.forEach((part, at) => {
+        part.style.flexGrow = String(this.shares[at]);
+        part.querySelector("b")!.textContent = rupees(Math.round(this.shares[at]));
+      });
+      const names = this.parts.map((part) => part.querySelector("span")!.textContent);
+      this.lines.forEach((line, at) => {
+        const [one, other] = [Math.round(this.shares[at]), Math.round(this.shares[at + 1])];
+        line.setAttribute("aria-valuenow", String(one));
+        line.setAttribute("aria-valuemax", String(one + other - LEAST));
+        line.setAttribute("aria-valuetext", `${names[at]} ${rupees(one)}, ${names[at + 1]} ${rupees(other)}`);
+      });
+      this.even.disabled = this.shares.every((one) => Math.abs(one - this.shares[0]) < 1);
+    }
+  }
+
+  customElements.define("split-bill", SplitBill);
+</script>
+
+<style>
+  split-bill { --words: #1e1830; --quiet: #5a5370; margin-block: auto; padding-bottom: 1.75rem; }
+
+  .bar { display: flex; height: 9.5rem; }
+
+  .part {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1.05rem;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+  }
+  .part:first-child { border-radius: 30px 12px 12px 30px; }
+  .part:last-child { border-radius: 12px 30px 30px 12px; }
+  .part b { font-size: 1.15rem; font-weight: 650; letter-spacing: -.03em; }
+  .me { color: #fff; }
+
+  [role="slider"] {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    width: 14px;
+    cursor: ew-resize;
+    touch-action: none;
+  }
+  /* What a finger can take hold of is wider than what is drawn. */
+  [role="slider"]::before { content: ""; position: absolute; inset: 0 -15px; }
+  [role="slider"] i {
+    position: absolute;
+    inset: 32% 4px;
+    border-radius: 9px;
+    background: #cfc9dc;
+    transition: inset .2s var(--ease), background .2s;
+  }
+  [role="slider"]:hover i, [role="slider"]:active i, [role="slider"]:focus-visible i { inset: 12% 4px; background: #1e1830; }
+
+  p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; margin-top: .8rem; font-size: .95rem; color: var(--quiet); }
+  .even { font-weight: 600; color: #1e1830; text-decoration: underline; text-underline-offset: .25em; }
+  .even:disabled { opacity: 0; cursor: default; }
+</style>

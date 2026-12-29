@@ -1,0 +1,125 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  lead: string;
+  /** How high each row of blocks is, where there are rows. */
+  rows: string;
+  tone: "lime" | "lilac" | "orange" | "blue" | "yellow" | "ink" | "pink";
+}
+const { id, title, lead, rows, tone } = Astro.props;
+---
+
+<section class:list={["chapter", tone]} {id} aria-labelledby={`${id}-title`}>
+  <header class:list={{ shows: Astro.slots.has("shown") }}>
+    <div>
+      <h2 id={`${id}-title`}>{title}</h2>
+      <p>{lead}</p>
+      <slot name="more" />
+    </div>
+    <slot name="shown" />
+  </header>
+  <div class="grid" style={`--rows:${rows}`}><slot /></div>
+</section>
+
+<style>
+  .chapter {
+    --side: calc(max(var(--gutter), (min(100vw, 122rem) - 84rem) / 2) - 1rem);
+    width: calc(100% - 2rem);
+    max-width: 120rem;
+    margin: 1rem auto 0;
+    padding: 9px;
+    border-radius: 41px;
+    color: #1e1830;
+    scroll-margin-top: 1rem;
+  }
+
+  .lime { background: #c0ec5e; }
+  .lilac { background: #d3b2ff; }
+  .orange { background: #ff8730; }
+  .blue { background: #83a4ff; }
+  .yellow { background: #edba00; }
+  .pink { background: #fa8acb; }
+  .ink { background: #29223a; color: #f5f2fb; }
+
+  header {
+    padding: clamp(3.5rem, 7.5vw, 7.5rem) calc(var(--side) - 9px) clamp(2.5rem, 4.5vw, 4.5rem);
+  }
+
+  header > div:first-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+    gap: 1.5rem clamp(2rem, 6vw, 7rem);
+    align-items: end;
+  }
+
+  h2 {
+    font-size: clamp(2.7rem, 6.4vw, 6.4rem);
+    line-height: .98;
+    letter-spacing: -.062em;
+    max-width: 12ch;
+  }
+
+  header p {
+    font-size: clamp(1.08rem, 1.35vw, 1.3rem);
+    line-height: 1.46;
+    letter-spacing: -.026em;
+    padding-bottom: .35em;
+  }
+  .ink header p { color: #cdc6dc; }
+
+  .shows { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 31rem); gap: clamp(2rem, 7vw, 8rem); align-items: center; }
+  .shows > div:first-child { display: block; }
+  .shows h2 { font-size: clamp(2.7rem, 5.6vw, 5.6rem); }
+  .shows p { max-width: 30rem; margin-top: 1.75rem; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  @media (min-width: 1001px) {
+    .grid { grid-template-rows: var(--rows); }
+  }
+
+  @media (max-width: 1000px) {
+    .shows { grid-template-columns: minmax(0, 1fr); gap: 2.75rem; }
+    header > div:first-child { grid-template-columns: minmax(0, 1fr); }
+    header p { max-width: 36rem; }
+    .shows > :global(:last-child) { width: 100%; max-width: 34rem; justify-self: center; }
+  }
+
+  @media (max-width: 760px) {
+    .chapter { --side: 1.6rem; width: calc(100% - 1.25rem); margin-top: .625rem; padding: 6px; border-radius: 32px; }
+    header { padding: 3.25rem calc(var(--side) - 6px) 2.5rem; }
+    h2 { font-size: clamp(2.5rem, 12.4vw, 4.6rem); }
+    .shows h2 { font-size: clamp(2.5rem, 11.4vw, 4.4rem); }
+  }
+
+  /* On a phone and a tablet the blocks lie beside each other, and a finger goes along them. */
+  @media (max-width: 1000px) {
+    .grid {
+      --edge: 9px;
+      grid-template: 34.5rem / none;
+      grid-auto-flow: column;
+      grid-auto-columns: min(85%, 23rem);
+      margin: 0 calc(var(--edge) * -1) calc(var(--edge) * -1);
+      padding: 0 var(--edge) var(--edge);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--edge);
+      scrollbar-width: none;
+      border-radius: 0 0 41px 41px;
+    }
+  }
+
+  @media (max-width: 1000px) and (pointer: fine) {
+    .grid { scrollbar-width: thin; scrollbar-color: #1e183066 transparent; }
+  }
+
+  @media (max-width: 760px) {
+    .grid { --edge: 6px; gap: 6px; border-radius: 0 0 32px 32px; }
+  }
+</style>

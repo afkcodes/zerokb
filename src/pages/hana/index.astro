@@ -1,31 +1,24 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import AppShowcase from "../../components/AppShowcase.astro";
+import HanaBlock from "../../components/HanaBlock.astro";
 import HanaBox from "../../components/HanaBox.astro";
-import Phone from "../../components/Phone.astro";
+import HanaChapter from "../../components/HanaChapter.astro";
+import HanaHero from "../../components/HanaHero.astro";
+import HanaLooks from "../../components/HanaLooks.astro";
+import SplitBill from "../../components/SplitBill.astro";
 import WhoPays from "../../components/WhoPays.astro";
-import { hana } from "../../data/products";
+import { features } from "../../data/hana-features";
+import { screens } from "../../data/hana-screens";
 
-const screen = (img: string, alt: string) => ({ img: `/hana/${img}.webp`, alt, height: 1600 });
+const story = [
+  ["story1", "November: you spent ₹37,629.50, ₹22,370.50 less than you meant to"],
+  ["story2", "The biggest block: home took ₹14,000, the same as every month"],
+  ["story3", "What moved: eating out grew by ₹6,343"],
+  ["story4", "What you kept: ₹58,370.50 of ₹96,000 stayed with you"],
+] as const;
 
-const family = [
-  {
-    title: "For whom, even without a phone",
-    body: "A child, a pet or the car has a place of its own, so you can see what each one costs.",
-  },
-  {
-    title: "Pocket money that adds up",
-    body: "What Kabir doesn’t spend this month is still there the next. You can set a limit for one of you too.",
-  },
-  {
-    title: "What changed, and why",
-    body: "Hana compares the month with the one before and names the payment that made the difference.",
-  },
-  {
-    title: "A present stays a secret",
-    body: "Record it as a present, and nobody else in the family sees it until the day you choose.",
-  },
-];
+const icons = ["usual", "night", "lime", "sky", "sunset", "violet", "two_tones", "quiet"];
+const languages = [["English", "en"], ["हिन्दी", "hi"], ["Deutsch", "de"], ["Français", "fr"], ["Español", "es"]];
 
 const sees = [
   { who: "Your phone", what: "Everything, in one locked file. Only your phone has the key." },
@@ -37,8 +30,6 @@ const sees = [
 const facts = [
   { title: "Price", body: "Splitting bills, one family and a simple record of your own are free. Hana Premium adds budgets you share, trip budgets, pocket money and more. We’ll give the prices when it comes out." },
   { title: "Phones", body: "Android. There’s no iPhone version yet." },
-  { title: "Languages", body: "English, Hindi, German, French and Spanish, and 160 currencies." },
-  { title: "Without internet", body: "You can record and look things up with no signal. Phones beside each other share over Wi-Fi or Bluetooth." },
   { title: "If you lose your phone", body: "A backup brings everything back. It opens with twelve words that only you have, so keep them safe. We can’t open it for you." },
 ];
 ---
@@ -48,61 +39,134 @@ const facts = [
   image="/hana/card.jpg"
   description="See what your family spends in one box, settle a trip in a few payments, and keep your own money private. Coming soon to Google Play."
 >
-  <AppShowcase product={hana}>
-    <div slot="art" class="surface"><HanaBox kind="ask" /></div>
-  </AppShowcase>
+  <HanaHero />
 
-  <section class="family container" aria-labelledby="family-title">
-    <div class="field lime">
-      <div class="phone"><Phone product={hana} screen={screen("kabir", "What was spent for Kabir in December, with a limit and his pocket money")} /></div>
-      <div class="phone"><Phone product={hana} screen={screen("changed", "December against November: Amma’s check-up made the difference")} /></div>
-    </div>
-    <div class="words">
-      <h2 id="family-title">At home, it’s one month</h2>
-      <p class="lead">Everyone pays from their own account, and Hana adds it up. Nobody owes anybody.</p>
-      <dl>
-        {family.map(({ title, body }) => (
-          <div><dt>{title}</dt><dd>{body}</dd></div>
+  <HanaChapter id="family" tone="lime" rows="37rem 35rem" title="At home, it’s one month" lead="Everyone pays from their own account, and Hana adds it up. Nobody owes anybody.">
+    <HanaBlock wide={7} beside tone="ink" screen="whom" alt="A family’s December by whom it was for: everyone, Kabir, Amma, the car and the dog"
+      title="For whom, even without a phone" body="A child, a pet or the car has a place of its own, so you can see what each one costs." />
+    <HanaBlock wide={5} whole screen="pocket" alt="Pocket money for Kabir: ₹700 left, ₹320 of it from November"
+      title="Pocket money that adds up" body="What Kabir doesn’t spend this month is still there the next." />
+    <HanaBlock wide={4} screen="changed" alt="December against November: ₹9,099 more, most of it for health"
+      title="What changed, and why" body="Hana names the payment that made the difference." />
+    <HanaBlock wide={4} tone="pink" title="A present stays a secret" body="Nobody else in the family sees it until the day you choose.">
+      <div class="slips">
+        {([["You see", ["gift1", "gift2"]], ["Priya sees", ["gift1"]]] as const).map(([who, rows]) => (
+          <figure>
+            <figcaption>{who}</figcaption>
+            <div>{rows.map((row) => <img src={`/hana/${row}.webp`} width={screens[row][0]} height={screens[row][1]} alt={{ gift1: "Ice cream, ₹420", gift2: "Gift for Priya, ₹3,500. Only you see this until 14 January" }[row]} loading="lazy" decoding="async" />)}</div>
+          </figure>
         ))}
-      </dl>
-    </div>
-  </section>
-
-  <section class="trip" aria-labelledby="trip-title">
-    <div class="container">
-      <div class="words">
-        <h2 id="trip-title">After a trip, three payments and it’s settled</h2>
-        <p class="lead">Four friends spent ₹28,450 in Coorg, and three of them paid. Each paying the others back would take six payments. Hana finds the three that do the same.</p>
-        <p class="lead">It writes down who paid whom. It moves no money itself.</p>
       </div>
-      <WhoPays />
-    </div>
-  </section>
-
-  <section class="own container" aria-labelledby="own-title">
-    <div class="words">
-      <h2 id="own-title">Your own month, beside it</h2>
-      <p class="lead">Your part of a shared bill counts in your own month by itself. The people you share with never see the rest.</p>
-      <p class="lead">Set budgets, get reminded of bills, save for something, read a receipt with the camera or bring in a bank statement.</p>
-    </div>
-    <div class="field blue">
-      <div class="phone"><Phone product={hana} screen={screen("month", "Somebody’s own December as a box, with ₹11,893 left to spend")} /></div>
-      <div class="phone"><Phone product={hana} screen={screen("plan", "Bills to pay until the end of January, and four budgets filling up")} /></div>
-    </div>
-  </section>
-
-  <section class="private" id="private" aria-labelledby="private-title">
-    <div class="container">
-      <div class="words">
-        <h2 id="private-title">Our server can’t read any of it</h2>
-        <p class="lead">Before anything you share leaves your phone, Hana seals it for the people you share it with. Try the same month both ways.</p>
+    </HanaBlock>
+    <HanaBlock wide={4} title="A limit for anything, or anyone" body="The colour fills up as the family spends.">
+      <div class="limits">
+        <img src="/hana/limits1.webp" width={screens.limits1[0]} height={screens.limits1[1]} alt="Eating out has ₹3,800 left, and Kabir’s pocket money ₹700" loading="lazy" decoding="async" />
+        <img src="/hana/limits2.webp" width={screens.limits2[0]} height={screens.limits2[1]} alt="₹1,961 is left for Kabir, and ₹6,780 for groceries" loading="lazy" decoding="async" />
       </div>
-      <div class="sealing"><HanaBox kind="seal" /></div>
-      <dl>
-        {sees.map(({ who, what }) => (
-          <div><dt>{who}</dt><dd>{what}</dd></div>
+    </HanaBlock>
+  </HanaChapter>
+
+  <HanaChapter id="trip" tone="lilac" rows="35rem 30rem" title="After a trip, three payments and it’s settled"
+    lead="Four friends spent ₹28,450 in Coorg, and three of them paid. Each paying the others back would take six payments. Hana finds the three that do the same, and writes down who paid whom. It moves no money itself.">
+    <WhoPays slot="shown" />
+    <HanaBlock wide={5} title="Split it any way" body="Evenly, by percent, by shares or by amounts. One of you can have paid, or several."><SplitBill /></HanaBlock>
+    <HanaBlock wide={4} whole screen="days" alt="₹28,450 spent in Coorg, a column for each day, and ₹11,550 left of what was planned"
+      title="A trip, day by day" body="And what’s left of what you planned for it." />
+    <HanaBlock wide={3} tone="cyan" title="Four words let them in" body="A square to scan, a link or eight characters. Then both phones show the same words.">
+      <img class="sheet" src="/hana/door.webp" width={screens.door[0]} height={screens.door[1]} alt="Priya is at the door. Dolphin, behave, social, action" loading="lazy" decoding="async" />
+    </HanaBlock>
+    <HanaBlock wide={3} whole screen="foreign" alt="A book for $24.50, which is ₹2,062.90 at 84.2 rupees to the dollar"
+      title="In any money" body="160 currencies, at a rate you type once." />
+    <HanaBlock wide={4} whole screen="fund" alt="Office lunch: ₹540 left of ₹1,500, and Dev has not put money in yet"
+      title="A pot somebody keeps" body="Who has put money in, what’s left, and a reminder for the others." />
+    <HanaBlock wide={5} whole screen="two" alt="Priya owes you ₹1,250"
+      title="Just the two of you" body="Who’s ahead, and by how much. Settle up, or let the other one pay next time." />
+  </HanaChapter>
+
+  <HanaChapter id="recording" tone="orange" rows="32rem 24.5rem" title="Type an amount. That’s enough." lead="Everything else can wait, or Hana fills it in.">
+    <HanaBlock wide={4} high={2} phone screen="words" alt="₹330 from 240 + 90, called auto to work, which Hana puts under Getting around"
+      title="It knows what you mean" body="Type 240 + 90 and it adds up. Type “auto to work” and it goes under Getting around." />
+    <HanaBlock wide={4} title="Read a receipt" body="Your phone reads it. The photo isn’t uploaded for that.">
+      <img class="paper" src="/hana/receipt.webp" width={screens.receipt[0]} height={screens.receipt[1]} alt="A DMart receipt for ₹1,246" loading="lazy" decoding="async" />
+      <img class="read" src="/hana/read.webp" width={screens.read[0]} height={screens.read[1]} alt="Dmart, 24 Dec. It adds up. Read on this phone. Nothing is uploaded" loading="lazy" decoding="async" />
+    </HanaBlock>
+    <HanaBlock wide={4} whole screen="kinds" alt="Spent, came in, money back, or moved between two accounts"
+      title="Money goes both ways" body="Salary, a refund, or a move from bank to cash." />
+    <HanaBlock wide={8} beside tone="white" whole screen="past" alt="The name was changed, then Priya changed the amount from ₹1,200 to ₹1,500"
+      title="Nothing gets lost" body="Every change to an entry is kept, with who made it, and you can go back to any of them. What you delete can be put back for thirty days." />
+  </HanaChapter>
+
+  <HanaChapter id="month" tone="blue" rows="27.5rem 33rem" title="Your own month, beside it" lead="Your part of a shared bill counts in your own month by itself. The people you share with never see the rest.">
+    <HanaBlock wide={4} high={2} phone tone="ink" screen="month" alt="Your own December as a box, with ₹11,893 left to spend"
+      title="What’s left, and what that is a day" body="Press a block to see what’s in it." />
+    <HanaBlock wide={8} title="A finished month tells you how it went" body="In a few pages, with one thing to do about it.">
+      <div class="story" tabindex="0" role="group" aria-label="The pages of November">
+        {story.map(([name, alt]) => (
+          <img src={`/hana/${name}.webp`} width={screens[name][0]} height={screens[name][1]} {alt} loading="lazy" decoding="async" />
         ))}
-      </dl>
+      </div>
+    </HanaBlock>
+    <HanaBlock wide={4} whole screen="flow" alt="Of ₹96,000 of salary, ₹51,900.50 stayed"
+      title="Where it came from, where it went" />
+    <HanaBlock wide={4} screen="find" alt="Groceries shared at home: ₹27,600 in 18 entries, month by month"
+      title="Find anything you paid" body="By a name, a shop or an amount, with what it all comes to." />
+  </HanaChapter>
+
+  <HanaChapter id="plan" tone="yellow" rows="34rem 32rem" title="Know what’s coming" lead="Bills, budgets, savings and accounts. Everything you plan fills up or empties, so you can see how it stands.">
+    <HanaBlock wide={7} beside whole screen="plan" alt="₹17,518 of bills until 26 January, a column for each day"
+      title="The next weeks, day by day" body="Rent, the gym, the phone. Hana asks you on the day, and records nothing by itself." />
+    <HanaBlock wide={5} whole screen="line" alt="A limit of ₹2,600 for bills, ₹2,159 of it spent"
+      title="Set a budget by its line" body="Take hold of it and pull." />
+    <HanaBlock wide={4} whole screen="saving" alt="₹27,000 saved of ₹45,000 for a camera"
+      title="Save for something" body="And know when you’ll have it." />
+    <HanaBlock wide={4} whole screen="statement" alt="Seven new payments since November, sorted into blocks"
+      title="Bring in a bank statement" body="Hana leaves out what’s already there." />
+    <HanaBlock wide={4} screen="bank" alt="₹5,29,874 in an account, and what the bank says beside it"
+      title="Check it with your bank" body="Type what the bank says, and Hana finds the difference." />
+  </HanaChapter>
+
+  <HanaChapter id="private" tone="ink" rows="29rem" title="Our server can’t read any of it" lead="Before anything you share leaves your phone, Hana seals it for the people you share it with. Try the same month both ways.">
+    <dl slot="more" class="sees">
+      {sees.map(({ who, what }) => (
+        <div><dt>{who}</dt><dd>{what}</dd></div>
+      ))}
+    </dl>
+    <div slot="shown" class="sealing"><HanaBox /></div>
+    <HanaBlock wide={5} tone="ink" whole screen="flower" alt="Five of five: everything is safe"
+      title="It says whether you’re safe" body="And the one thing to do next, if you aren’t." />
+    <HanaBlock wide={4} screen="drive" alt="A backup in Google Drive, made every night by itself"
+      title="A backup every night" body="In Google Drive, another cloud or a file. Sealed before it leaves." />
+    <HanaBlock wide={3} tone="green" title="No internet, no problem" body="Phones side by side share over Wi-Fi or Bluetooth.">
+      <img class="sheet" src="/hana/nearby.webp" width={screens.nearby[0]} height={screens.nearby[1]} alt="Offline, and that is fine: everything works, and goes out when there is a connection" loading="lazy" decoding="async" />
+    </HanaBlock>
+  </HanaChapter>
+
+  <HanaChapter id="looks" tone="pink" rows="17rem 27rem" title="Make it yours" lead="Light or dark, calmer, larger, in another colour or another language.">
+    <HanaBlock wide={5} high={2} title="Six colours" body="The blocks keep theirs, so a colour always means the same thing."><HanaLooks /></HanaBlock>
+    <HanaBlock wide={7} title="Eight icons" tone="ink">
+      <ul class="icons">
+        {icons.map((one) => <li><img src={`/hana/icons/${one}.webp`} width="160" height="160" alt="" loading="lazy" decoding="async" /></li>)}
+      </ul>
+    </HanaBlock>
+    <HanaBlock wide={7} title="Five languages">
+      <p class="languages">{languages.map(([name, tag]) => <span lang={tag}>{name}</span>)}</p>
+    </HanaBlock>
+  </HanaChapter>
+
+  <section class="everything container" id="everything" aria-labelledby="everything-title">
+    <h2 id="everything-title">Everything Hana does</h2>
+    <p class="key"><i></i> Comes with Hana Premium, all of it or some of it</p>
+    <div class="lists">
+      {features.map(({ name, all }) => (
+        <div>
+          <h3>{name}</h3>
+          <ul>
+            {all.map((one) => (
+              <li>{one.replace(" +", "")}{one.endsWith("+") && <i><span class="sr-only"> (Premium)</span></i>}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
   </section>
 
@@ -126,78 +190,69 @@ const facts = [
 </Layout>
 
 <style>
-  .surface {
-    width: min(100% - clamp(1.5rem, 4vw, 4rem), 31rem);
-    margin-block: -1rem;
-    padding: 1.35rem 1.25rem 1.25rem;
-    background: #121018;
-    border-radius: 2.4rem;
-    box-shadow: 0 30px 65px -18px #5c0f3a73, 0 6px 18px -6px #5c0f3a40;
-  }
+.slips { display: grid; gap: 1.1rem; width: 100%; margin-top: auto; padding-bottom: clamp(1.4rem, 2vw, 2.1rem); }
+  figcaption { margin-bottom: .45rem; font-weight: 600; font-size: .95rem; }
+  figure > div { padding: .5rem .6rem; background: #fff; border-radius: 22px; box-shadow: 0 16px 28px -18px #5c0f3a99; }
+  figure img { width: 100%; height: auto; }
+  figure img + img { border-top: 1px solid #e9e6f0; }
+  .sheet { width: 100%; height: auto; margin-top: auto; padding: 1.4rem .5rem 0; background: #fff; border-radius: 26px 26px 0 0; }
 
-  .lead {
-    color: var(--muted);
-    font-size: clamp(1.08rem, 1.45vw, 1.35rem);
-    line-height: 1.5;
-    letter-spacing: -.028em;
-    margin-top: 1.25rem;
-    max-width: 34ch;
-  }
+  .limits { flex: 1; display: grid; align-content: space-evenly; gap: .6rem; width: 100%; max-width: 31rem; }
+  .limits img { width: 100%; height: auto; }
 
-  .family, .own {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6%;
-    align-items: center;
-    padding-bottom: var(--section-space);
-  }
+  .paper { max-width: 24rem; margin-top: auto; border: 1px solid #ece8dc; border-bottom: 0; border-radius: 6px 6px 0 0; mask: linear-gradient(#000 82%, transparent); }
+  .shown > .read, .read { max-width: 18rem; margin-block: .5rem 1.25rem; }
 
-  .own { grid-template-columns: .8fr 1.2fr; padding-top: var(--section-space); }
-
-  .field {
-    position: relative;
+  .story {
+    align-self: stretch;
+    flex: 1;
+    align-items: end;
+    --bleed: clamp(1.4rem, 2vw, 2.1rem);
     display: flex;
-    justify-content: center;
-    gap: 6%;
-    height: clamp(34rem, 47vw, 43rem);
-    padding: 3.25rem 8% 0;
-    border-radius: 2rem;
-    overflow: hidden;
+    gap: 7px;
+    margin-inline: calc(var(--bleed) * -1);
+    padding: 0 7px 7px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding: 7px;
+    scrollbar-width: none;
   }
+  .story img { flex: 0 0 clamp(15rem, 18.4vw, 22rem); width: 0; height: auto; border-radius: 26px; scroll-snap-align: start; }
 
-  .field .phone { width: min(46%, 17rem); }
-  .field .phone:last-child { margin-top: 5.5rem; }
-  .lime { background: linear-gradient(145deg, #e9fbbd, #c0ec5e); }
-  .blue { background: linear-gradient(145deg, #cfdcff, #83a4ff); }
+  .sees { margin-top: 2.25rem; max-width: 34rem; }
+  .sees > div { padding-block: 1.05rem; border-top: 1px solid #ffffff24; }
+  dt { font-weight: 620; letter-spacing: -.03em; font-size: 1.08rem; }
+  dd { margin-top: .25rem; line-height: 1.5; }
+  .sees dd { color: #bdb5cf; }
+  .sealing { --box-height: 430px; align-self: start; }
 
-  .family dl { margin-top: 2.25rem; }
-  .family dl > div { padding-block: 1.1rem; border-top: 1px solid var(--line); }
-  dt { font-weight: 620; letter-spacing: -.03em; font-size: 1.1rem; }
-  dd { color: var(--muted); margin-top: .25rem; line-height: 1.55; max-width: 46ch; }
+  .icons { margin-block: auto; width: 100%; display: grid; grid-template-columns: repeat(8, 1fr); gap: clamp(.5rem, 1.2vw, 1.1rem); padding-bottom: clamp(1.4rem, 2vw, 2.1rem); list-style: none; }
+  .icons img { width: 100%; height: auto; border-radius: 50%; box-shadow: 0 0 0 1px #ffffff2e; }
 
-  .trip { background: #d3b2ff; color: #1e1830; padding-block: var(--section-space); }
-  .trip .lead { color: #43365f; }
-  .trip .container {
-    display: grid;
-    grid-template-columns: 1fr minmax(0, 29rem);
-    gap: 8%;
-    align-items: center;
-    justify-content: space-between;
+  .languages {
+    align-self: start;
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 .5em;
+    padding-bottom: clamp(1.4rem, 2vw, 2.1rem);
+    font-size: clamp(2.3rem, 5.2vw, 5.6rem);
+    font-weight: 650;
+    line-height: 1.14;
+    letter-spacing: -.055em;
   }
-  .trip h2 { max-width: 13ch; font-size: clamp(2.4rem, 4.6vw, 4.5rem); }
+  .languages [lang="hi"] { letter-spacing: 0; }
 
-  .private { background: #121018; color: #f5f2fb; padding-block: var(--section-space); scroll-margin-top: 0; }
-  .private .lead, .private dd { color: #b1a9c4; }
-  .private .container {
-    display: grid;
-    grid-template-columns: 1fr minmax(0, 31rem);
-    column-gap: 8%;
-    align-items: start;
-  }
-  .private h2 { max-width: 12ch; font-size: clamp(2.4rem, 4.2vw, 4rem); }
-  .sealing { --box-height: 400px; grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 2rem; }
-  .private dl { margin-top: 2.5rem; }
-  .private dl > div { padding-block: 1.05rem; border-top: 1px solid #322c41; }
+  .everything { padding-top: calc(var(--section-space) * 1.2); scroll-margin-top: 0; }
+  .everything > h2, .facts h2 { font-size: clamp(2.5rem, 5.4vw, 5.4rem); line-height: 1; letter-spacing: -.06em; }
+  .key { display: flex; align-items: center; gap: .6rem; margin-top: 1.25rem; color: var(--muted); }
+  .everything i { display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: #e0358f; flex: none; }
+  .lists { columns: 3; column-gap: clamp(2rem, 4.5vw, 5rem); margin-top: 3rem; }
+  .lists > div { break-inside: avoid; padding-bottom: 2.75rem; }
+  .lists h3 { font-size: 1.5rem; letter-spacing: -.05em; padding-bottom: .8rem; }
+  .lists ul { list-style: none; }
+  .lists li { padding-block: .62rem; border-top: 1px solid var(--line); line-height: 1.4; }
+  .lists li i { margin-left: .5rem; vertical-align: .1em; }
 
   .facts { padding-block: var(--section-space); }
   .facts dl { margin-top: 2.5rem; }
@@ -209,23 +264,20 @@ const facts = [
     border-top: 1px solid var(--line);
   }
   .facts dt { font-size: 1rem; }
-  .facts dd { margin-top: 0; max-width: 38rem; }
+  .facts dd { margin-top: 0; max-width: 38rem; color: var(--muted); line-height: 1.55; }
   .facts a { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
   .credit { margin-top: 2rem; color: var(--muted); font-size: .85rem; }
 
-  @media (max-width: 900px) {
-    .family, .own, .trip .container, .private .container { grid-template-columns: minmax(0, 1fr); gap: 2.75rem; }
-    .own .field { order: -1; }
-    .lead { max-width: 40ch; }
-    .field { height: clamp(25rem, 105vw, 40rem); padding: 2rem 6% 0; border-radius: 1.4rem; }
-    .field .phone { width: min(48%, 17rem); }
-    .field .phone:last-child { margin-top: 3rem; }
-    .sealing { --box-height: 330px; grid-column: 1; grid-row: auto; position: static; }
-    .private dl { margin-top: 0; }
+  @media (max-width: 1000px) {
+    .lists { columns: 2; }
+    .story img { flex-basis: 16rem; }
+    .icons { grid-template-columns: repeat(4, 1fr); gap: .8rem; }
+    .limits { padding-bottom: 1.4rem; }
   }
 
   @media (max-width: 700px) {
-    .surface { margin-block: -1.1rem; width: calc(100% - 1.5rem); padding: 1.1rem 1rem 1rem; border-radius: 2rem; }
+    .lists { columns: 1; }
+    .sealing { --box-height: 330px; }
     .facts dl > div { grid-template-columns: 1fr; }
   }
 </style>

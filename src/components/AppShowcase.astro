@@ -22,28 +22,28 @@ const { product } = Astro.props;
       <div class="links">
         {product.links.map(({ href, label }) => (
           <a href={href} class={label.includes("Store") || label.includes("Play") ? "pill" : "text-link"}>
-            {label} <Arrow to={href.startsWith("#") ? "down" : "out"} size={18} />
+            {label} <Arrow size={18} />
           </a>
         ))}
       </div>
     </div>
     <div class:list={["art", product.id]}>
-      <slot name="art"><div class="phone"><Phone {product} /></div></slot>
+      <div class="phone"><Phone {product} /></div>
     </div>
   </section>
-  {product.stats.length > 0 && <dl>
+  <dl>
     {product.stats.map(({ value, label }) => (
       <div><dt>{label}</dt><dd>{value}</dd></div>
     ))}
-  </dl>}
-  {product.features.length > 0 && <section class="features" aria-label="Features">
+  </dl>
+  <section class="features" aria-label="Features">
     {product.features.map((feature) => (
       <div>
         <h2>{feature.title}</h2>
         <p>{feature.body}</p>
       </div>
     ))}
-  </section>}
+  </section>
 </div>
 
 <style>

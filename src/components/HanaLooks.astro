@@ -1,0 +1,76 @@
+---
+import { screens } from "../data/hana-screens";
+
+const looks = [
+  { id: "usual", name: "Usual", colour: "#f1eff6" },
+  { id: "ink", name: "Ink", colour: "#e9e9e9" },
+  { id: "forest", name: "Forest", colour: "#cfe9da" },
+  { id: "sea", name: "Sea", colour: "#cbe3f6" },
+  { id: "sand", name: "Sand", colour: "#efe0c6" },
+  { id: "rose", name: "Rose", colour: "#f6d3d5" },
+] as const;
+const [width, height] = screens["colours-usual"];
+---
+
+<div class="looks">
+  <fieldset>
+    <legend class="sr-only">The colours of Hana’s pages</legend>
+    {looks.map(({ id, name, colour }) => (
+      <label>
+        <input type="radio" name="look" value={id} checked={id === "usual"} />
+        <i style={`background:${colour}`}></i>{name}
+      </label>
+    ))}
+  </fieldset>
+  <div class="phone">
+    {looks.map(({ id, name }) => (
+      <img class={id} src={`/hana/colours-${id}.webp`} {width} {height} alt={`Hana’s month in ${name}`} loading="lazy" decoding="async" />
+    ))}
+  </div>
+</div>
+
+<style>
+  .looks { display: flex; flex-direction: column; align-items: center; gap: 1.75rem; }
+
+  fieldset { display: grid; grid-template-columns: repeat(6, minmax(0, 3.4rem)); justify-content: center; gap: .5rem; width: 100%; padding-top: 6px; border: 0; }
+  label {
+    display: grid;
+    justify-items: center;
+    gap: .4rem;
+    font-size: .88rem;
+    font-weight: 550;
+    cursor: pointer;
+  }
+  input { position: absolute; opacity: 0; }
+  i {
+    width: min(100%, 2.9rem);
+    aspect-ratio: 1;
+    border-radius: 34%;
+    box-shadow: inset 0 0 0 1px #1e18301f;
+    transition: box-shadow .2s;
+  }
+  input:checked + i { box-shadow: 0 0 0 3px #fff, 0 0 0 5.5px #1e1830; }
+  input:focus-visible + i { outline: 3px solid #536bff; outline-offset: 7px; }
+
+  .phone {
+    display: grid;
+    width: min(100%, 20rem);
+    padding: 9px;
+    background: #09090a;
+    border-radius: 46px;
+    box-shadow: inset 0 0 0 2px #949391, inset 0 0 0 3px #42413e, 0 30px 50px -20px #1e183066;
+  }
+  img { grid-area: 1 / 1; width: 100%; height: auto; border-radius: 37px; opacity: 0; transition: opacity .35s; }
+
+  .looks:has([value="usual"]:checked) .usual,
+  .looks:has([value="ink"]:checked) .ink,
+  .looks:has([value="forest"]:checked) .forest,
+  .looks:has([value="sea"]:checked) .sea,
+  .looks:has([value="sand"]:checked) .sand,
+  .looks:has([value="rose"]:checked) .rose { opacity: 1; z-index: 1; }
+
+  @media (max-width: 420px) {
+    fieldset { gap: .7rem; }
+    label { font-size: .74rem; }
+  }
+</style>

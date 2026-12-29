@@ -141,7 +141,7 @@ export const hana: Product = {
   features: [],
   stats: [],
   soon: "Coming soon to Google Play",
-  links: [{ label: "What stays private", href: "#private" }],
+  links: [],
 };
 
 export const products = [...apps, hana, lanternNight];

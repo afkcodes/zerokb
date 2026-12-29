@@ -8,7 +8,7 @@ export interface Rect {
   h: number;
 }
 
-export type Room = "large" | "usual" | "low" | "narrow" | "line" | "least";
+export type Room = "huge" | "large" | "usual" | "low" | "narrow" | "line" | "least";
 
 export const PAD = 7;
 const GAP = 4;
@@ -31,8 +31,19 @@ const area = (one: Rect) => one.w * one.h;
 const long = (one: Rect) => Math.max(one.w / one.h, one.h / one.w);
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
 
+/** A box as wide as a page is one from a phone, held closer. */
+export const near = (width: number) => (width > 700 ? 1.35 : 1);
+
 /** Places blocks, the largest first, in a box that is `full` of them. Areas follow `parts`. */
 export function arrange(parts: number[], width: number, height: number, full: number) {
+  const by = near(width);
+  return onPhone(parts, width / by, height / by, full).map(({ rect, corners }) => ({
+    rect: { x: rect.x * by, y: rect.y * by, w: rect.w * by, h: rect.h * by },
+    corners: corners.map((one) => `${Math.round(one * by)}px`).join(" "),
+  }));
+}
+
+function onPhone(parts: number[], width: number, height: number, full: number) {
   const inner = { w: width - PAD * 2, h: height - PAD * 2 };
   const high = inner.h * clamp(full, 0, 1);
   const wide = high >= LOW
@@ -51,14 +62,13 @@ export function arrange(parts: number[], width: number, height: number, full: nu
 
 /** A corner that meets the box follows its curve. */
 function corners(one: Rect, width: number, height: number) {
-  const near = (a: number, b: number) => Math.abs(a - b) < 1.5;
-  const left = near(one.x, PAD);
-  const right = near(one.x + one.w, width - PAD);
-  const top = near(one.y, PAD);
-  const bottom = near(one.y + one.h, height - PAD);
+  const meet = (a: number, b: number) => Math.abs(a - b) < 1.5;
+  const left = meet(one.x, PAD);
+  const right = meet(one.x + one.w, width - PAD);
+  const top = meet(one.y, PAD);
+  const bottom = meet(one.y + one.h, height - PAD);
   return [top && left, top && right, bottom && right, bottom && left]
-    .map((meets) => `${meets ? INNER_CURVE : CURVE}px`)
-    .join(" ");
+    .map((meets) => (meets ? INNER_CURVE : CURVE));
 }
 
 function laid(parts: number[], room: Rect) {
@@ -224,6 +234,7 @@ export function roomIn({ w, h }: Rect, name: string, amount: string, hasSign: bo
   const nameWidth = name.length * 7.6;
   const amountWidth = [...amount].reduce((wide, one) => wide + (one === "," ? 3.6 : 8.3), 0);
   const cut = hasSign && nameWidth + 24 > w;
+  if (w > 260 && h > 150) return "huge";
   if (w > 150 && h > 104) return "large";
   if (w >= 84 && h >= 52 && !cut) return "usual";
   if (w >= 150 && h >= 26) return "low";
