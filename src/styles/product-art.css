@@ -42,4 +42,19 @@
     animation-duration: .35s;
     animation-timing-function: var(--ease);
   }
+
+  /* Hana's card and its page say different things. The box opens from the one to the other like a
+     window, and the words in it keep their size: they are not enlarged with it. */
+  ::view-transition-image-pair(hana) {
+    overflow: clip;
+    border-radius: 2rem;
+  }
+
+  ::view-transition-old(hana),
+  ::view-transition-new(hana) {
+    height: 100%;
+    object-fit: none;
+    object-position: 0 0;
+    animation-duration: .2s;
+  }
 }

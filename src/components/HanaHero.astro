@@ -57,6 +57,18 @@ const left = LIMIT - spent;
   import "../lib/hana-box-element";
 </script>
 
+<style is:global>
+  /* On the way here the card goes first, and the page comes up on the box's own ground. */
+  @media (prefers-reduced-motion: no-preference) {
+    ::view-transition-image-pair(hana) { background: #251e35; }
+    /* Fades of its own: the browser's add what is behind to the colours. */
+    ::view-transition-old(hana) { animation: hana-goes .13s ease-out both; }
+    ::view-transition-new(hana) { animation: hana-comes .2s ease-out .11s both; }
+  }
+  @keyframes hana-goes { to { opacity: 0; } }
+  @keyframes hana-comes { from { opacity: 0; } }
+</style>
+
 <style>
   /* As on every product's page: the way back above, and what follows between the same margins. */
   .container { padding-top: 2rem; }
