@@ -79,20 +79,20 @@ const [width, height] = screen ? screens[screen] : [];
   .whole .shown > :global(img) { width: auto; max-width: min(100%, 29rem); max-height: 100%; }
 
   .phone .shown > :global(img) {
-    max-width: 21.5rem;
+    max-width: 22.5rem;
     padding: 9px;
     background: #09090a;
     border-radius: 46px;
     box-shadow: inset 0 0 0 2px #949391, inset 0 0 0 3px #42413e, 0 30px 50px -20px #1e183066;
   }
 
-  @media (min-width: 1001px) {
+  @media (min-width: 1101px) {
     .beside { flex-direction: row; align-items: stretch; gap: 3rem; }
     .beside .words { flex: 1; }
     .beside .shown { flex: 1.35; }
   }
 
-  @media (max-width: 1000px) {
+  @media (max-width: 1100px) {
     .block { grid-area: auto; scroll-snap-align: start; }
   }
 
@@ -101,7 +101,7 @@ const [width, height] = screen ? screens[screen] : [];
   }
 
   /* It comes to rest as it comes into sight, as a payment does. */
-  @media (prefers-reduced-motion: no-preference) and (min-width: 1001px) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1101px) {
     @supports (animation-timeline: view()) {
       .block { animation: land linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
     }

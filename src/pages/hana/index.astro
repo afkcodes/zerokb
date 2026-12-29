@@ -41,7 +41,7 @@ const facts = [
 >
   <HanaHero />
 
-  <HanaChapter id="family" tone="lime" rows="37rem 35rem" title="At home, it’s one month" lead="Everyone pays from their own account, and Hana adds it up. Nobody owes anybody.">
+  <HanaChapter id="family" tone="lime" rows="34rem 33rem" title="At home, it’s one month" lead="Everyone pays from their own account, and Hana adds it up. Nobody owes anybody.">
     <HanaBlock wide={7} beside tone="ink" screen="whom" alt="A family’s December by whom it was for: everyone, Kabir, Amma, the car and the dog"
       title="For whom, even without a phone" body="A child, a pet or the car has a place of its own, so you can see what each one costs." />
     <HanaBlock wide={5} whole screen="pocket" alt="Pocket money for Kabir: ₹700 left, ₹320 of it from November"
@@ -66,24 +66,22 @@ const facts = [
     </HanaBlock>
   </HanaChapter>
 
-  <HanaChapter id="trip" tone="lilac" rows="35rem 30rem" title="After a trip, three payments and it’s settled"
+  <HanaChapter id="trip" tone="lilac" rows="29rem 31rem" title="After a trip, three payments and it’s settled"
     lead="Four friends spent ₹28,450 in Coorg, and three of them paid. Each paying the others back would take six payments. Hana finds the three that do the same, and writes down who paid whom. It moves no money itself.">
     <WhoPays slot="shown" />
     <HanaBlock wide={5} title="Split it any way" body="Evenly, by percent, by shares or by amounts. One of you can have paid, or several."><SplitBill /></HanaBlock>
-    <HanaBlock wide={4} whole screen="days" alt="₹28,450 spent in Coorg, a column for each day, and ₹11,550 left of what was planned"
+    <HanaBlock wide={7} beside whole screen="days" alt="₹28,450 spent in Coorg, a column for each day, and ₹11,550 left of what was planned"
       title="A trip, day by day" body="And what’s left of what you planned for it." />
-    <HanaBlock wide={3} tone="cyan" title="Four words let them in" body="A square to scan, a link or eight characters. Then both phones show the same words.">
+    <HanaBlock wide={4} tone="cyan" title="Four words let them in" body="A square to scan, a link or eight characters. Then both phones show the same words.">
       <img class="sheet" src="/hana/door.webp" width={screens.door[0]} height={screens.door[1]} alt="Priya is at the door. Dolphin, behave, social, action" loading="lazy" decoding="async" />
     </HanaBlock>
-    <HanaBlock wide={3} whole screen="foreign" alt="A book for $24.50, which is ₹2,062.90 at 84.2 rupees to the dollar"
-      title="In any money" body="160 currencies, at a rate you type once." />
     <HanaBlock wide={4} whole screen="fund" alt="Office lunch: ₹540 left of ₹1,500, and Dev has not put money in yet"
       title="A pot somebody keeps" body="Who has put money in, what’s left, and a reminder for the others." />
-    <HanaBlock wide={5} whole screen="two" alt="Priya owes you ₹1,250"
+    <HanaBlock wide={4} whole screen="two" alt="Priya owes you ₹1,250"
       title="Just the two of you" body="Who’s ahead, and by how much. Settle up, or let the other one pay next time." />
   </HanaChapter>
 
-  <HanaChapter id="recording" tone="orange" rows="32rem 24.5rem" title="Type an amount. That’s enough." lead="Everything else can wait, or Hana fills it in.">
+  <HanaChapter id="recording" tone="orange" rows="30.5rem 30rem" title="Type an amount. That’s enough." lead="Everything else can wait, or Hana fills it in.">
     <HanaBlock wide={4} high={2} phone screen="words" alt="₹330 from 240 + 90, called auto to work, which Hana puts under Getting around"
       title="It knows what you mean" body="Type 240 + 90 and it adds up. Type “auto to work” and it goes under Getting around." />
     <HanaBlock wide={4} title="Read a receipt" body="Your phone reads it. The photo isn’t uploaded for that.">
@@ -92,11 +90,13 @@ const facts = [
     </HanaBlock>
     <HanaBlock wide={4} whole screen="kinds" alt="Spent, came in, money back, or moved between two accounts"
       title="Money goes both ways" body="Salary, a refund, or a move from bank to cash." />
-    <HanaBlock wide={8} beside tone="white" whole screen="past" alt="The name was changed, then Priya changed the amount from ₹1,200 to ₹1,500"
-      title="Nothing gets lost" body="Every change to an entry is kept, with who made it, and you can go back to any of them. What you delete can be put back for thirty days." />
+    <HanaBlock wide={4} whole screen="foreign" alt="A book for $24.50, which is ₹2,062.90 at 84.2 rupees to the dollar"
+      title="In any money" body="160 currencies, at a rate you type once." />
+    <HanaBlock wide={4} whole screen="past" alt="The name was changed, then Priya changed the amount from ₹1,200 to ₹1,500"
+      title="Nothing gets lost" body="Every change is kept, with who made it. What you delete can be put back for thirty days." />
   </HanaChapter>
 
-  <HanaChapter id="month" tone="blue" rows="27.5rem 33rem" title="Your own month, beside it" lead="Your part of a shared bill counts in your own month by itself. The people you share with never see the rest.">
+  <HanaChapter id="month" tone="blue" rows="26rem 33rem" title="Your own month, beside it" lead="Your part of a shared bill counts in your own month by itself. The people you share with never see the rest.">
     <HanaBlock wide={4} high={2} phone tone="ink" screen="month" alt="Your own December as a box, with ₹11,893 left to spend"
       title="What’s left, and what that is a day" body="Press a block to see what’s in it." />
     <HanaBlock wide={8} title="A finished month tells you how it went" body="In a few pages, with one thing to do about it.">
@@ -112,7 +112,7 @@ const facts = [
       title="Find anything you paid" body="By a name, a shop or an amount, with what it all comes to." />
   </HanaChapter>
 
-  <HanaChapter id="plan" tone="yellow" rows="34rem 32rem" title="Know what’s coming" lead="Bills, budgets, savings and accounts. Everything you plan fills up or empties, so you can see how it stands.">
+  <HanaChapter id="plan" tone="yellow" rows="31rem 31rem" title="Know what’s coming" lead="Bills, budgets, savings and accounts. Everything you plan fills up or empties, so you can see how it stands.">
     <HanaBlock wide={7} beside whole screen="plan" alt="₹17,518 of bills until 26 January, a column for each day"
       title="The next weeks, day by day" body="Rent, the gym, the phone. Hana asks you on the day, and records nothing by itself." />
     <HanaBlock wide={5} whole screen="line" alt="A limit of ₹2,600 for bills, ₹2,159 of it spent"
@@ -125,23 +125,23 @@ const facts = [
       title="Check it with your bank" body="Type what the bank says, and Hana finds the difference." />
   </HanaChapter>
 
-  <HanaChapter id="private" tone="ink" rows="29rem" title="Our server can’t read any of it" lead="Before anything you share leaves your phone, Hana seals it for the people you share it with. Try the same month both ways.">
+  <HanaChapter id="private" tone="ink" rows="31rem" title="Our server can’t read any of it" lead="Before anything you share leaves your phone, Hana seals it for the people you share it with. Try the same month both ways.">
     <dl slot="more" class="sees">
       {sees.map(({ who, what }) => (
         <div><dt>{who}</dt><dd>{what}</dd></div>
       ))}
     </dl>
     <div slot="shown" class="sealing"><HanaBox /></div>
-    <HanaBlock wide={5} tone="ink" whole screen="flower" alt="Five of five: everything is safe"
+    <HanaBlock wide={4} tone="ink" whole screen="flower" alt="Five of five: everything is safe"
       title="It says whether you’re safe" body="And the one thing to do next, if you aren’t." />
     <HanaBlock wide={4} screen="drive" alt="A backup in Google Drive, made every night by itself"
       title="A backup every night" body="In Google Drive, another cloud or a file. Sealed before it leaves." />
-    <HanaBlock wide={3} tone="green" title="No internet, no problem" body="Phones side by side share over Wi-Fi or Bluetooth.">
+    <HanaBlock wide={4} tone="green" title="No internet, no problem" body="Phones side by side share over Wi-Fi or Bluetooth.">
       <img class="sheet" src="/hana/nearby.webp" width={screens.nearby[0]} height={screens.nearby[1]} alt="Offline, and that is fine: everything works, and goes out when there is a connection" loading="lazy" decoding="async" />
     </HanaBlock>
   </HanaChapter>
 
-  <HanaChapter id="looks" tone="pink" rows="17rem 27rem" title="Make it yours" lead="Light or dark, calmer, larger, in another colour or another language.">
+  <HanaChapter id="looks" tone="pink" rows="16rem 27rem" title="Make it yours" lead="Light or dark, calmer, larger, in another colour or another language.">
     <HanaBlock wide={5} high={2} title="Six colours" body="The blocks keep theirs, so a colour always means the same thing."><HanaLooks /></HanaBlock>
     <HanaBlock wide={7} title="Eight icons" tone="ink">
       <ul class="icons">
@@ -217,7 +217,7 @@ const facts = [
     scroll-padding: 7px;
     scrollbar-width: none;
   }
-  .story img { flex: 0 0 clamp(15rem, 18.4vw, 22rem); width: 0; height: auto; border-radius: 26px; scroll-snap-align: start; }
+  .story img { flex: 0 0 clamp(14.5rem, 16vw, 17rem); width: 0; height: auto; border-radius: 26px; scroll-snap-align: start; }
 
   .sees { margin-top: 2.25rem; max-width: 34rem; }
   .sees > div { padding-block: 1.05rem; border-top: 1px solid #ffffff24; }
@@ -236,7 +236,7 @@ const facts = [
     flex-wrap: wrap;
     gap: 0 .5em;
     padding-bottom: clamp(1.4rem, 2vw, 2.1rem);
-    font-size: clamp(2.3rem, 5.2vw, 5.6rem);
+    font-size: clamp(2.1rem, 4.7vw, 4.9rem);
     font-weight: 650;
     line-height: 1.14;
     letter-spacing: -.055em;
@@ -268,7 +268,7 @@ const facts = [
   .facts a { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
   .credit { margin-top: 2rem; color: var(--muted); font-size: .85rem; }
 
-  @media (max-width: 1000px) {
+  @media (max-width: 1100px) {
     .lists { columns: 2; }
     .story img { flex-basis: 16rem; }
     .icons { grid-template-columns: repeat(4, 1fr); gap: .8rem; }
