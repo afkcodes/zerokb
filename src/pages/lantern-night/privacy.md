@@ -8,7 +8,7 @@ productHref: "/lantern-night/"
 
 # Lantern Night: privacy policy
 
-_Last updated: 21 December 2026_
+_Last updated: 2 January 2027_
 
 Lantern Night ("the game") is made by **zerokb** ("we"). This policy explains what information the game uses and why.
 
@@ -25,10 +25,10 @@ Purchases are processed by **Google Play** on Android and by Apple's **App Store
 To tell you about a new version, the game asks the store it came from: Google Play on Android, the App Store on iPhone. The question to the App Store holds the game's name and your phone's region, nothing about you or your progress.
 
 ## Analytics and crash reports
-To improve levels and fix problems, the game may send anonymous gameplay events (for example which level was played, whether it was won, how long it took and whether a hint was used) and crash reports through **Google Firebase** (Analytics and Crashlytics). They carry a random ID for this installation and device information such as the phone model, the Android or iOS version and the country. They do not include your name, your contact details or your advertising ID, and we do not use them for advertising. In regions where consent is required (such as the EEA, the UK and Switzerland), nothing is sent unless you agree in the consent message, and you can change your choice later from Settings.
+To improve levels and fix problems, the game may send anonymous gameplay events (for example which level was played, whether it was won, how long it took and whether a hint was used) and crash reports through **Google Firebase** (Analytics and Crashlytics). The game also asks Firebase (Remote Config) for its current settings, for example how often ads appear, so that we can adjust them without an update. These carry a random ID for this installation and device information such as the phone model, the Android or iOS version, the language, the time zone and the country. They do not include your name, your contact details or your advertising ID, and we do not use them for advertising. In regions where consent is required (such as the EEA, the UK and Switzerland), nothing is sent unless you agree in the consent message, and you can change your choice later from Settings.
 
 ## Children
-The game is not directed at children under 13. When you first open it, the game asks how old you are. The number stays on your device and is used for one thing: if you are under 18, the game asks Google for ads suitable for children, which are not personalised and do not use your advertising ID, and it sends us no gameplay events and no crash reports.
+The game is not directed at children under 13. When you first open it, the game asks how old you are. The number stays on your device and is used for one thing: if you are under 18, the game asks Google for ads suitable for children, which are not personalised and do not use your advertising ID, and it sends us no gameplay events and no crash reports and does not ask Firebase for settings.
 
 ## Your choices
 - You can reset your advertising ID or opt out of personalised ads in your device settings.
